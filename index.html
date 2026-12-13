@@ -15,44 +15,45 @@
   }
   *, *::before, *::after { box-sizing: border-box; }
   body {
-    margin: 0; padding: 18px;
+    margin: 0; padding: 14px;
     font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
     background: var(--bg); color: var(--fg); line-height: 1.5;
   }
-  .wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 18px; }
+  .wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 16px; }
   .card {
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    border-radius: 16px; padding: 18px; box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    min-width: 0;
   }
   .hdr { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-  h1 { margin: 0; font-size: 22px; }
+  h1 { margin: 0; font-size: 20px; }
   h2 { margin: 0 0 12px; font-size: 17px; }
-  .sub { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+  .sub { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
   .tbtn {
     border: 1px solid var(--border); background: var(--tile); color: var(--fg);
     border-radius: 10px; padding: 7px 12px; font-size: 13px; cursor: pointer; font-family: inherit;
   }
   .tbtn:hover { border-color: var(--accent); }
-  .grid3 { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .grid3 { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
   .tile {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     padding: 15px 16px; border-radius: 13px; text-decoration: none;
     background: var(--tile); border: 1px solid var(--border); color: var(--fg);
-    transition: border-color .15s, transform .15s;
+    transition: border-color .15s, transform .15s; min-width: 0;
   }
-  .tile:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .tile.primary { border-color: var(--accent); }
+  .tile:hover, .tile:active { border-color: var(--accent); transform: translateY(-2px); }
   .title { font-size: 15px; font-weight: 600; }
   .desc { font-size: 12px; color: var(--muted); margin-top: 4px; }
   .arrow { font-size: 20px; color: var(--accent); flex-shrink: 0; }
-  .ar-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .ar-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); }
   .ar-pill {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     padding: 11px 14px; border-radius: 11px; text-decoration: none;
     background: var(--tile); border: 1px solid var(--border); color: var(--fg); font-size: 13px;
+    transition: border-color .15s;
   }
   .ar-pill:hover { border-color: var(--accent); }
-  .gal-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .gal-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); }
   .photo {
     background: var(--tile); border: 1px solid var(--border); border-radius: 12px;
     overflow: hidden; cursor: pointer; transition: transform .15s, border-color .15s;
@@ -90,7 +91,7 @@
   <div class="card">
     <h2>🧊 النماذج ثلاثية الأبعاد التفاعلية (3D)</h2>
     <div class="grid3">
-      <a class="tile primary" href="apartment_3d.html">
+      <a class="tile" href="apartment_3d.html">
         <div>
           <div class="title">🏠 الشقة كاملة (19.38 × 5.10 م)</div>
           <div class="desc">كل الغرف + الاستقبال + المطبخ + الحمام والمنور + السلم</div>
@@ -111,19 +112,6 @@
         </div>
         <span class="arrow">←</span>
       </a>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>📱 عرض مباشر على الآيفون (Apple 3D / AR)</h2>
-    <p class="sub" style="margin:0 0 12px">على الآيفون (Safari) اضغط على أي نموذج لفتحه في عارض Apple 3D والواقع المعزز مباشرة:</p>
-    <div class="ar-grid">
-      <a class="ar-pill" rel="ar" href="apartment_warm_3d.usdz"><span>🏠 الشقة كاملة (عصري دافئ)</span><span class="arrow">←</span></a>
-      <a class="ar-pill" rel="ar" href="apartment_neoclassic_3d.usdz"><span>🏠 الشقة كاملة (نيو كلاسيك)</span><span class="arrow">←</span></a>
-      <a class="ar-pill" rel="ar" href="bedroom_warm_3d.usdz"><span>🛏️ أوضة النوم (عصري دافئ)</span><span class="arrow">←</span></a>
-      <a class="ar-pill" rel="ar" href="bedroom_neoclassic_3d.usdz"><span>🛏️ أوضة النوم (نيو كلاسيك)</span><span class="arrow">←</span></a>
-      <a class="ar-pill" rel="ar" href="living_warm_3d.usdz"><span>🛋️ الصالة (عصري دافئ)</span><span class="arrow">←</span></a>
-      <a class="ar-pill" rel="ar" href="living_neoclassic_3d.usdz"><span>🛋️ الصالة (نيو كلاسيك)</span><span class="arrow">←</span></a>
     </div>
   </div>
 
@@ -168,6 +156,19 @@
         <img src="bed_neo_wardrobe.jpg" alt="أوضة النوم دولاب نيو كلاسيك" loading="lazy">
         <div class="cap"><b>ناحية الدولاب بين العمودين</b>نيو كلاسيك</div>
       </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>⬇️ قسم التنزيلات</h2>
+    <p class="sub" style="margin:0 0 12px">ملفات 3D بصيغة USDZ للتحميل أو للعرض المباشر على الآيفون (Apple 3D / AR):</p>
+    <div class="ar-grid">
+      <a class="ar-pill" rel="ar" href="apartment_warm_3d.usdz"><span>🏠 الشقة كاملة (عصري دافئ)</span><span class="arrow">↓</span></a>
+      <a class="ar-pill" rel="ar" href="apartment_neoclassic_3d.usdz"><span>🏠 الشقة كاملة (نيو كلاسيك)</span><span class="arrow">↓</span></a>
+      <a class="ar-pill" rel="ar" href="bedroom_warm_3d.usdz"><span>🛏️ أوضة النوم (عصري دافئ)</span><span class="arrow">↓</span></a>
+      <a class="ar-pill" rel="ar" href="bedroom_neoclassic_3d.usdz"><span>🛏️ أوضة النوم (نيو كلاسيك)</span><span class="arrow">↓</span></a>
+      <a class="ar-pill" rel="ar" href="living_warm_3d.usdz"><span>🛋️ الصالة (عصري دافئ)</span><span class="arrow">↓</span></a>
+      <a class="ar-pill" rel="ar" href="living_neoclassic_3d.usdz"><span>🛋️ الصالة (نيو كلاسيك)</span><span class="arrow">↓</span></a>
     </div>
   </div>
 
