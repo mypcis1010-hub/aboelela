@@ -1,0 +1,678 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تصميم 3D للشقة كاملة — 19.38 × 5.10 م</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root {
+    --background: #14171c; --card: #1d2129; --foreground: #f2f4f8;
+    --muted-foreground: #9ca3af; --border: #2e3440;
+    --primary: #d4a359; --primary-foreground: #14171c;
+  }
+  html.light {
+    --background: #f3f4f6; --card: #ffffff; --foreground: #111827;
+    --muted-foreground: #4b5563; --border: #d1d5db;
+    --primary: #9a6b32; --primary-foreground: #ffffff;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--background); color: var(--foreground); line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  ul { margin: 0; padding: 0; list-style: none; }
+  h1 { margin: 0; }
+  p { margin: 0; }
+  button { font-family: inherit; cursor: pointer; }
+  input[type=checkbox] { accent-color: var(--primary); width: 16px; height: 16px; }
+
+  .p-2 { padding: 8px; } .p-2\\.5 { padding: 10px; } .p-4 { padding: 16px; }
+  .px-3 { padding-inline: 12px; } .py-1 { padding-block: 4px; }
+  .mt-1 { margin-top: 4px; } .mt-2 { margin-top: 8px; } .mb-1 { margin-bottom: 4px; } .mb-2 { margin-bottom: 8px; }
+  .mx-auto { margin-inline: auto; } .max-w-6xl { max-width: 1152px; }
+  .w-full { width: 100%; } .w-7 { width: 28px; } .h-7 { height: 28px; }
+  .relative { position: relative; } .absolute { position: absolute; }
+  .top-4 { top: 16px; } .right-4 { right: 16px; }
+  .flex { display: flex; } .items-center { align-items: center; }
+  .grid { display: grid; }
+  .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gap-1 { gap: 4px; } .gap-2 { gap: 8px; } .gap-4 { gap: 16px; }
+  .space-y-1 > * + * { margin-top: 4px; } .space-y-4 > * + * { margin-top: 16px; }
+  .rounded-md { border-radius: 6px; } .rounded-lg { border-radius: 10px; }
+  .rounded-xl { border-radius: 14px; } .rounded-full { border-radius: 9999px; }
+  .border { border: 1px solid var(--border); }
+  .shadow-sm { box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+  .font-semibold { font-weight: 600; } .text-right { text-align: right; }
+  .text-xs { font-size: 12px; } .text-sm { font-size: 14px; } .text-xl { font-size: 20px; }
+  .leading-5 { line-height: 1.55; } .cursor-pointer { cursor: pointer; }
+  .text-amber-500 { color: #f59e0b; }
+  [class*="bg-[var(--background)]"] { background: var(--background); }
+  [class*="bg-[var(--card)]"] { background: var(--card); }
+  [class*="text-[var(--foreground)]"] { color: var(--foreground); }
+  [class*="text-[var(--muted-foreground)]"] { color: var(--muted-foreground); }
+  [class*="border-[var(--border)]"] { border-color: var(--border); }
+
+  #cv { touch-action: none; cursor: grab; display: block; width: 100%; height: 390px !important; }
+  #cv:active { cursor: grabbing; }
+  @media (min-width: 960px) {
+    [class*="lg:grid-cols-"] { grid-template-columns: 1fr 340px; }
+    #cv { height: 630px !important; }
+  }
+  .btn { border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 13px; transition: all .15s; background: var(--background); color: var(--foreground); }
+  .btn:hover { border-color: var(--primary); }
+  .btn.on { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); font-weight: 600; }
+  .inp { width: 100%; margin-top: 4px; padding: 6px 8px; border-radius: 7px; border: 1px solid var(--border); background: var(--background); color: var(--foreground); font-size: 13px; }
+  .hdr-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .zoom-bar { position: absolute; bottom: 16px; left: 16px; display: flex; gap: 6px; }
+  .zbtn { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); font-size: 16px; font-weight: 700; display: grid; place-items: center; opacity: 0.92; }
+  .zbtn:hover { border-color: var(--primary); }
+</style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4">
+<div class="max-w-6xl mx-auto space-y-4">
+
+  <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm">
+    <div class="hdr-row"><h1 class="text-xl font-semibold">🏠 تصميم ثلاثي الأبعاد للشقة كاملة (19.38 × 5.10 م)</h1><div style="display:flex;gap:8px;align-items:center"><a href="index.html" class="btn" style="text-decoration:none">🏠 الرئيسية</a><button id="themeBtn" class="btn">☀️ الوضع النهاري</button></div></div>
+    <p class="text-sm text-[var(--muted-foreground)] mt-1">مبني بالمقاسات الحقيقية من الرسم الهندسي • اسحب بالماوس عشان تلف • العجلة للتقريب • اضغط على أي أوضة لتقريب الكاميرا عليها</p>
+  </div>
+
+  <div class="grid gap-4 lg:grid-cols-[1fr_320px]">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-2 shadow-sm relative">
+      <canvas id="cv" class="w-full rounded-lg" style="height:640px"></canvas>
+      <div id="styleTag" class="absolute top-4 right-4 text-xs px-3 py-1 rounded-full bg-[var(--card)] border border-[var(--border)]"></div>
+      <div class="zoom-bar"><button id="zIn" class="zbtn" title="تقريب">+</button><button id="zOut" class="zbtn" title="تبعيد">−</button><button id="zRst" class="zbtn" title="إعادة المنظر">↺</button></div>
+    </div>
+
+    <aside class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm space-y-4 text-sm">
+      <div>
+        <div class="font-semibold mb-2">📷 الانتقال السريع للغرف</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button class="btn on" data-view="all">الشقة كلها</button>
+          <button class="btn" data-view="top">مسقط أفقي</button>
+          <button class="btn" data-view="rec">الاستقبال</button>
+          <button class="btn" data-view="kb">المطبخ والحمام</button>
+          <button class="btn" data-view="bed2">غرفة 2 (أطفال)</button>
+          <button class="btn" data-view="bed1">النوم الرئيسية</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="font-semibold mb-2">🧱 ارتفاع الحوائط</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button class="btn on" data-wall="cut">مقطوعة (رؤية واضحة)</button>
+          <button class="btn" data-wall="full">كاملة (2.8 م)</button>
+        </div>
+        <label class="flex items-center gap-2 mt-2 cursor-pointer">
+          <input type="checkbox" id="lbl" checked> إظهار أسماء الغرف والمقاسات
+        </label>
+      </div>
+
+      <div>
+        <div class="font-semibold mb-2">🎨 الستايل</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button class="btn on" data-style="warm">عصري دافئ</button>
+          <button class="btn" data-style="neo">نيو كلاسيك</button>
+        </div>
+        <div id="swatches" class="flex gap-1 mt-2"></div>
+      </div>
+
+      <div>
+        <div class="font-semibold mb-2">📐 مقاسات الغرف من الرسم</div>
+        <ul class="space-y-1 text-xs text-[var(--muted-foreground)] leading-5">
+          <li>• <b>الإجمالي الخارجي:</b> 19.38 × 5.10 م (≈ 98.8 م²)</li>
+          <li>• <b>الاستقبال:</b> 3.70 × 4.86 م (18.0 م²) + بلكونة</li>
+          <li>• <b>السلم والمدخل:</b> 2.81 × 3.74 م + بسطة 1.00 م</li>
+          <li>• <b>الحمام + المنور:</b> 2.20 × 3.74 م (منور 1.00×1.00 + دش 1.08 م)</li>
+          <li>• <b>المطبخ:</b> 3.12 × 3.74 م (11.7 م²)</li>
+          <li>• <b>غرفة 2:</b> 3.40 × 3.74 م (12.7 م²) + بلكونة</li>
+          <li>• <b>غرفة النوم الرئيسية:</b> 3.36 × 4.86 م (16.3 م²) + بلكونة</li>
+          <li>• <b>الطرقة:</b> عرض 1.00 م بطول الشقة</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+const NEAR = 0.05;
+const TOTAL_X = 19.38, TOTAL_Z = 5.10;
+let STYLE = 'warm', WALL_MODE = 'cut', showLabels = true, scene;
+
+const STYLES = {
+  warm: { name:'عصري دافئ', floor:'#caa077', floorTile:'#dfd5c7', bathTile:'#cfd9de', shaft:'#2c3138',
+    wall:'#ece4d8', col:'#cfc2b1', door:'#7a573c', glass:'#a8d4ee', frame:'#3a3a3a',
+    sofa:'#c7b59e', sofa2:'#b39e84', wood:'#6e492e', wood2:'#8a6040', ward:'#d9cab6',
+    marble:'#f2ede4', counter:'#3d3834', cab:'#e3d8c8', cabUp:'#7a563a', appliance:'#525861',
+    metal:'#b58b4c', ceramic:'#f7f8fa', rug:'#ddd1c0', bedding:'#f7f3ec', accent:'#8f6a4a',
+    bed2a:'#b5c7d3', bed2b:'#d8c3a5', tv:'#141414', ac:'#f7f8fa', stair:'#d8cec0', plant:'#55824a' },
+  neo: { name:'نيو كلاسيك', floor:'#e2dfd8', floorTile:'#ebe8e2', bathTile:'#dce3e8', shaft:'#2c3138',
+    wall:'#f5f3ef', col:'#dedad2', door:'#ece8e0', glass:'#b5dcf2', frame:'#dcdcdc',
+    sofa:'#c5cbd2', sofa2:'#aeb6c0', wood:'#e8e3da', wood2:'#d5cfc4', ward:'#f5f2ec',
+    marble:'#faf8f5', counter:'#4a4f57', cab:'#f3f0ea', cabUp:'#e2ddd4', appliance:'#5a616b',
+    metal:'#c8a24a', ceramic:'#ffffff', rug:'#b8c0c9', bedding:'#ffffff', accent:'#7c8896',
+    bed2a:'#c6d0db', bed2b:'#d9d2c5', tv:'#141414', ac:'#ffffff', stair:'#e5e2dc', plant:'#55824a' }
+};
+
+// Exact blueprint X coordinates (total = 19.38 m):
+// Ext L: 0.00..0.12
+// Bed 1 (Master): 0.12..3.48 (3.36)
+// Wall: 3.48..3.59 (0.11)
+// Bed 2: 3.59..6.99 (3.40)
+// Wall: 6.99..7.10 (0.11)
+// Kitchen: 7.10..10.22 (3.12)
+// Wall: 10.22..10.33 (0.11)
+// Bath+Shaft: 10.33..12.53 (2.20) -> Shaft 10.33..11.33 (1.00), wall 11.33..11.45 (0.12), Nook 11.45..12.53 (1.08)
+// Wall: 12.53..12.64 (0.11)
+// Stairs: 12.64..15.45 (2.81)
+// Wall: 15.45..15.56 (0.11)
+// Reception: 15.56..19.26 (3.70)
+// Ext R: 19.26..19.38 (0.12)
+// Z coordinates (total = 5.10 m):
+// Top ext: 0.00..0.12
+// Corridor: 0.12..1.12 (1.00)
+// Corridor wall: 1.12..1.24 (0.12)
+// Lower rooms: 1.24..4.98 (3.74)  [Bath upper: 1.24..3.86 (2.62), shaft wall: 3.86..3.98 (0.12), shaft: 3.98..4.98 (1.00)]
+// Bottom ext: 4.98..5.10 (0.12)
+
+function build(){
+  const WH = WALL_MODE === 'cut' ? 1.32 : 2.78;
+  const CH = WALL_MODE === 'cut' ? 1.40 : 2.82;
+  const DH = Math.min(WH, 2.12);
+  const boxes = [], lines = [], labels = [];
+  const add = (x0,x1,y0,y1,z0,z1,role,o={}) => {
+    if (x1 <= x0 || y1 <= y0 || z1 <= z0) return;
+    boxes.push(Object.assign({a:[x0,y0,z0], b:[x1,y1,z1], role, layer:2}, o));
+  };
+  const wall = (x0,x1,z0,z1,h=WH) => add(x0,x1,0,h,z0,z1,'wall');
+  const col  = (x0,x1,z0,z1) => add(x0,x1,0,CH,z0,z1,'col');
+  const doorArc = (hx, hz, r, a0, a1) => {
+    let prev = null;
+    for (let i = 0; i <= 10; i++) {
+      const a = a0 + (a1 - a0) * (i / 10);
+      const pt = [hx + r * Math.cos(a), 0.015, hz + r * Math.sin(a)];
+      if (prev) lines.push([prev, pt]);
+      prev = pt;
+    }
+    lines.push([[hx, 0.015, hz], [hx + r * Math.cos(a1), 0.015, hz + r * Math.sin(a1)]]);
+  };
+  const doorSlab = (x0,x1,z0,z1) => add(x0,x1,0,Math.min(WH,2.05),z0,z1,'door');
+  const winWall = (x0,x1,z0,z1) => {
+    const sill = Math.min(WH, 0.90);
+    add(x0,x1,0,sill,z0,z1,'wall');
+    if (WH > 0.95) {
+      const top = Math.min(WH, 2.25);
+      add(x0,x1,sill,top,(z0+z1)/2-0.02,(z0+z1)/2+0.02,'glass',{alpha:0.45});
+      if (WH > 2.25) add(x0,x1,2.25,WH,z0,z1,'wall');
+    }
+  };
+
+  // ---------- 1. FLOORS (layer 0) ----------
+  // Base slab under everything
+  add(0, 19.38, -0.10, -0.02, 0, 5.10, 'col', {layer:0});
+  // Master Bed + Bed 2 + Corridor + Reception floors
+  add(0.12, 3.48, -0.02, 0, 0.12, 4.98, 'floor', {layer:0});
+  add(3.59, 6.99, -0.02, 0, 1.24, 4.98, 'floor', {layer:0});
+  add(3.48, 15.56, -0.02, 0, 0.12, 1.12, 'floorTile', {layer:0});
+  add(15.56, 19.26, -0.02, 0, 0.12, 4.98, 'floorTile', {layer:0});
+  // Kitchen floor
+  add(7.10, 10.22, -0.02, 0, 1.24, 4.98, 'floorTile', {layer:0});
+  // Bathroom floor (L-shaped around lightwell)
+  add(10.33, 12.53, -0.02, 0, 1.24, 3.86, 'bathTile', {layer:0});
+  add(11.45, 12.53, -0.02, 0, 3.86, 4.98, 'bathTile', {layer:0});
+  // Lightwell (منور) dark floor
+  add(10.33, 11.33, -0.02, 0, 3.98, 4.98, 'shaft', {layer:0});
+  // Staircase floor
+  add(12.64, 15.45, -0.02, 0, 1.24, 4.98, 'stair', {layer:0});
+
+  // Floor grid lines
+  for (let x = 1; x < 19; x += 1) lines.push([[x, 0.003, 0.12], [x, 0.003, 4.98]]);
+  for (let z = 1; z < 5; z += 1) lines.push([[0.12, 0.003, z], [19.26, 0.003, z]]);
+
+  // ---------- 2. STRUCTURAL WALLS & COLUMNS (segmented per room for clean 3D depth sorting!) ----------
+  // Top exterior wall (z = 0..0.12) split per room
+  wall(0, 3.55, 0, 0.12);
+  wall(3.55, 7.05, 0, 0.12);
+  wall(7.05, 10.28, 0, 0.12);
+  wall(10.28, 12.58, 0, 0.12);
+  wall(12.58, 15.50, 0, 0.12);
+  wall(15.50, 19.38, 0, 0.12);
+
+  // Left & right exterior walls
+  wall(0, 0.12, 0.12, 2.55);
+  wall(0, 0.12, 2.55, 5.10);
+  wall(19.26, 19.38, 0.12, 2.55);
+  wall(19.26, 19.38, 2.55, 5.10);
+
+  // Bottom exterior facade (z = 4.98..5.10) with balcony doors & windows from blueprint!
+  // Room 1 balcony double door (x = 2.05..3.15)
+  wall(0.12, 2.05, 4.98, 5.10);
+  wall(3.15, 3.59, 4.98, 5.10);
+  add(2.05, 3.15, 0, Math.min(WH,2.2), 5.02, 5.06, 'glass', {alpha:0.4});
+  // Room 2 balcony double door (x = 4.00..5.10)
+  wall(3.59, 4.00, 4.98, 5.10);
+  wall(5.10, 7.10, 4.98, 5.10);
+  add(4.00, 5.10, 0, Math.min(WH,2.2), 5.02, 5.06, 'glass', {alpha:0.4});
+  // Kitchen window (x = 8.05..9.35)
+  wall(7.10, 8.05, 4.98, 5.10);
+  winWall(8.05, 9.35, 4.98, 5.10);
+  wall(9.35, 10.33, 4.98, 5.10);
+  // Lightwell bottom wall + Bathroom nook window (x = 11.65..12.30)
+  wall(10.33, 11.65, 4.98, 5.10);
+  winWall(11.65, 12.30, 4.98, 5.10);
+  wall(12.30, 12.64, 4.98, 5.10);
+  // Staircase bottom wall (with vertical stair window)
+  wall(12.64, 13.60, 4.98, 5.10);
+  winWall(13.60, 14.50, 4.98, 5.10);
+  wall(14.50, 15.56, 4.98, 5.10);
+  // Reception balcony double door (x = 16.55..17.85)
+  wall(15.56, 16.55, 4.98, 5.10);
+  wall(17.85, 19.26, 4.98, 5.10);
+  add(16.55, 17.85, 0, Math.min(WH,2.2), 5.02, 5.06, 'glass', {alpha:0.4});
+
+  // Interior vertical partition walls
+  // Between Bed 1 & Bed 2 (x = 3.48..3.59), door at top z=0.22..1.05 opening into Bed 1!
+  wall(3.48, 3.59, 1.05, 3.00);
+  wall(3.48, 3.59, 3.00, 4.98);
+  doorSlab(2.70, 3.48, 0.22, 0.27);
+  doorArc(3.48, 0.22, 0.80, Math.PI, Math.PI/2);
+
+  // Between Bed 2 & Kitchen (x = 6.99..7.10)
+  wall(6.99, 7.10, 1.24, 3.10);
+  wall(6.99, 7.10, 3.10, 4.98);
+
+  // Between Kitchen & Bath (x = 10.22..10.33)
+  wall(10.22, 10.33, 1.24, 3.10);
+  wall(10.22, 10.33, 3.10, 4.98);
+
+  // Lightwell (منور) interior walls inside Bathroom (x=10.33..11.45, z=3.86..4.98)
+  winWall(10.33, 11.33, 3.86, 3.98); // bath window into shaft
+  wall(11.33, 11.45, 3.86, 4.98);
+
+  // Between Bath & Stairs (x = 12.53..12.64)
+  wall(12.53, 12.64, 1.24, 3.10);
+  wall(12.53, 12.64, 3.10, 4.98);
+
+  // Between Stairs & Reception (x = 15.45..15.56) — main entrance door ب١ at top z=0.18..1.08!
+  wall(15.45, 15.56, 1.24, 3.10);
+  wall(15.45, 15.56, 3.10, 4.98);
+  doorSlab(15.40, 15.45, 0.18, 1.05);
+  doorArc(15.45, 0.18, 0.88, Math.PI/2, Math.PI);
+
+  // Corridor south wall (z = 1.12..1.24) with doors into Bed 2, Kitchen, Bath!
+  // Bed 2 door: x = 3.72..4.52
+  wall(3.59, 3.72, 1.12, 1.24);
+  doorSlab(3.72, 3.77, 1.24, 2.02);
+  doorArc(3.72, 1.24, 0.78, Math.PI/2, 0);
+  wall(4.52, 7.05, 1.12, 1.24);
+
+  // Kitchen door: x = 9.30..10.10
+  wall(7.05, 9.30, 1.12, 1.24);
+  doorSlab(10.05, 10.10, 1.24, 2.02);
+  doorArc(10.10, 1.24, 0.78, Math.PI/2, Math.PI);
+  wall(10.10, 10.33, 1.12, 1.24);
+
+  // Bathroom door: x = 11.68..12.40
+  wall(10.33, 11.68, 1.12, 1.24);
+  doorSlab(12.35, 12.40, 1.24, 1.94);
+  doorArc(12.40, 1.24, 0.70, Math.PI/2, Math.PI);
+  wall(12.40, 12.64, 1.12, 1.24);
+
+  // Concrete columns matching exact hatched columns on blueprint!
+  col(0.08, 0.42, 0.08, 0.45);     // Top-left
+  col(0.08, 0.42, 4.60, 5.02);     // Bottom-left
+  col(3.45, 3.92, 0.08, 0.34);     // Top corridor col 1
+  col(3.45, 3.82, 4.55, 5.02);     // Bottom between Bed 1 & 2
+  col(6.65, 7.25, 0.08, 0.34);     // Top corridor col 2
+  col(6.92, 7.26, 4.55, 5.02);     // Bottom between Bed 2 & Kitchen
+  col(9.95, 10.50, 0.08, 0.34);    // Top corridor col 3
+  col(10.18, 10.48, 4.55, 5.02);   // Bottom between Kitchen & Shaft
+  col(12.45, 12.78, 1.10, 1.58);   // Bath/Stairs col
+  col(15.40, 15.72, 1.10, 1.58);   // Stairs/Reception col
+  col(15.40, 15.75, 4.55, 5.02);   // Bottom Stairs/Reception col
+  col(15.50, 16.05, 0.08, 0.34);   // Top Reception col
+
+  // ---------- 3. MASTER BEDROOM (x: 0.12..3.48, z: 0.12..4.98) ----------
+  labels.push({t:'غرفة النوم الرئيسية (3.36×4.86)', p:[1.80, CH+0.28, 2.55]});
+  // Master Bed (head against left wall x=0.12, z=1.95..3.75)
+  add(0.14, 0.24, 0, 1.15, 1.85, 3.85, 'sofa'); // upholstered headboard
+  add(0.24, 2.18, 0.08, 0.34, 1.95, 3.75, 'wood');
+  add(0.26, 2.16, 0.34, 0.56, 1.97, 3.73, 'bedding');
+  add(1.58, 2.18, 0.56, 0.60, 1.95, 3.75, 'accent');
+  add(0.30, 0.62, 0.56, 0.74, 2.08, 2.78, 'bedding');
+  add(0.30, 0.62, 0.56, 0.74, 2.92, 3.62, 'bedding');
+  // 2 Nightstands
+  add(0.18, 0.60, 0.14, 0.54, 1.38, 1.84, 'wood');
+  add(0.18, 0.60, 0.14, 0.54, 3.86, 4.32, 'wood');
+  // Rug
+  add(0.85, 2.75, 0, 0.015, 1.75, 3.95, 'rug', {layer:1});
+  // Full-width sliding wardrobe along top wall (x=0.45..2.55, z=0.14..0.74)
+  add(0.46, 2.52, 0, Math.min(WH, 2.45), 0.14, 0.72, 'ward');
+  add(1.16, 1.84, 0.06, Math.min(WH, 2.40), 0.72, 0.75, 'glass', {alpha:0.75}); // center mirror
+  // TV facing bed on right wall (x=3.48)
+  add(3.38, 3.46, 0.85, Math.min(WH, 1.65), 2.18, 3.48, 'tv');
+  add(3.08, 3.46, 0.28, 0.54, 1.95, 3.70, 'wood');
+  // Vanity near bottom-left balcony (x=0.46..1.55, z=4.52..4.94)
+  add(0.50, 1.55, 0.48, 0.78, 4.52, 4.94, 'wood');
+  add(0.84, 1.20, 0, 0.44, 4.10, 4.46, 'sofa');
+
+  // ---------- 4. BEDROOM 2 (x: 3.59..6.99, z: 1.24..4.98) ----------
+  labels.push({t:'غرفة 2 (3.40×3.74)', p:[5.29, CH+0.28, 3.10]});
+  // Two single/twin beds along right wall (x=6.99) facing left
+  for (const [za, zb, colB] of [[1.48, 2.58, 'bed2a'], [3.08, 4.18, 'bed2b']]) {
+    add(6.88, 6.96, 0, 1.05, za-0.04, zb+0.04, 'wood');
+    add(5.05, 6.88, 0.08, 0.32, za, zb, 'wood2');
+    add(5.07, 6.86, 0.32, 0.52, za+0.02, zb-0.02, 'bedding');
+    add(5.05, 5.65, 0.52, 0.56, za, zb, colB);
+    add(6.52, 6.82, 0.52, 0.68, za+0.14, zb-0.14, 'bedding');
+  }
+  // Shared nightstand between twin beds
+  add(6.48, 6.94, 0.14, 0.52, 2.64, 3.02, 'wood');
+  // Wardrobe on corridor wall (x=4.75..6.85, z=1.26..1.84) -> actually put on left wall x=3.61..4.18, z=2.35..4.15!
+  add(3.62, 4.20, 0, Math.min(WH, 2.45), 2.28, 4.18, 'ward');
+  // Study desk by bottom-right (x=5.35..6.65, z=4.38..4.94)
+  add(5.35, 6.65, 0.70, 0.76, 4.38, 4.94, 'wood');
+  add(5.38, 5.44, 0, 0.70, 4.40, 4.90, 'metal');
+  add(6.56, 6.62, 0, 0.70, 4.40, 4.90, 'metal');
+  add(5.80, 6.20, 0, 0.46, 3.96, 4.34, 'sofa');
+  add(4.45, 5.35, 0, 0.015, 2.15, 3.85, 'rug', {layer:1});
+
+  // ---------- 5. KITCHEN (x: 7.10..10.22, z: 1.24..4.98) ----------
+  labels.push({t:'مطبخ (3.12×3.74)', p:[8.66, CH+0.28, 3.10]});
+  // U-shaped lower cabinets (left wall x=7.10, bottom wall z=4.98 under window, right wall x=10.22)
+  add(7.12, 7.72, 0, 0.86, 1.30, 4.94, 'cab');       // left base
+  add(7.12, 7.74, 0.86, 0.90, 1.30, 4.94, 'counter');
+  add(7.72, 9.60, 0, 0.86, 4.34, 4.94, 'cab');       // bottom base under window
+  add(7.72, 9.62, 0.86, 0.90, 4.34, 4.94, 'counter');
+  add(9.60, 10.20, 0, 0.86, 2.35, 4.94, 'cab');      // right base (stops before door!)
+  add(9.58, 10.20, 0.86, 0.90, 2.35, 4.94, 'counter');
+  // Sink under bottom window
+  add(8.30, 9.08, 0.90, 0.92, 4.44, 4.86, 'metal');
+  // Stove / oven on left counter
+  add(7.14, 7.76, 0.02, 0.91, 2.65, 3.45, 'appliance');
+  // Tall Refrigerator at top-left (x=7.14..7.86, z=1.30..2.02)
+  add(7.14, 7.88, 0, Math.min(WH, 1.95), 1.30, 2.04, 'appliance');
+  // Upper cabinets (only visible in full-wall mode)
+  if (WALL_MODE === 'full') {
+    add(7.12, 7.48, 1.52, 2.28, 2.10, 4.25, 'cabUp');
+    add(9.84, 10.20, 1.52, 2.28, 2.40, 4.25, 'cabUp');
+  }
+  // Compact kitchen island / breakfast table in center
+  add(8.25, 9.10, 0.72, 0.78, 2.40, 3.45, 'marble');
+  add(8.32, 9.03, 0, 0.72, 2.48, 3.37, 'cab');
+
+  // ---------- 6. BATHROOM (x: 10.33..12.53, z: 1.24..4.98) + SHAFT ----------
+  labels.push({t:'حمام (2.20×3.74)', p:[11.45, CH+0.28, 2.55]});
+  labels.push({t:'منور (1×1)', p:[10.83, CH+0.15, 4.48]});
+  // Walk-in glass shower enclosure tucked cleanly into the 1.08m bottom-right nook!
+  add(11.46, 12.52, 0, 0.08, 3.88, 4.96, 'ceramic'); // shower tray
+  add(11.46, 12.50, 0.08, Math.min(WH, 2.05), 3.88, 3.92, 'glass', {alpha:0.38}); // glass partition
+  // Vanity sink + counter on left wall (x=10.35..10.85, z=1.45..2.55)
+  add(10.35, 10.86, 0.45, 0.84, 1.45, 2.55, 'wood');
+  add(10.35, 10.88, 0.84, 0.88, 1.45, 2.55, 'marble');
+  add(10.46, 10.76, 0.88, 0.94, 1.78, 2.22, 'ceramic'); // basin
+  // Toilet near lightwell plumbing wall (x=10.45..11.08, z=3.15..3.72)
+  add(10.38, 10.60, 0.36, 0.82, 3.22, 3.64, 'ceramic'); // cistern
+  add(10.58, 11.06, 0, 0.42, 3.24, 3.62, 'ceramic');    // bowl
+
+  // ---------- 7. STAIRCASE (x: 12.64..15.45, z: 1.24..4.98) ----------
+  labels.push({t:'السلم والمدخل (2.81×3.74)', p:[14.05, CH+0.28, 3.10]});
+  // Two real flights of steps around central gap (x=13.88..14.22)
+  for (let i = 0; i < 9; i++) {
+    const z0 = 1.45 + i * 0.28, z1 = z0 + 0.28;
+    const h1 = Math.min(WH, (i + 1) * 0.16);
+    add(12.66, 13.86, 0, h1, z0, z1, 'stair'); // left flight going down-to-mid
+    const h2 = Math.min(WH, (10 - i) * 0.16 + 0.65);
+    add(14.24, 15.43, 0, Math.min(WH, h2), z0, z1, 'stair'); // right flight
+  }
+  // Mid-landing at bottom of stairs
+  add(12.66, 15.43, 0, Math.min(WH, 1.44), 3.97, 4.96, 'stair');
+  // Central balustrade
+  add(13.86, 13.92, 0, Math.min(WH, 1.35), 1.45, 3.97, 'metal');
+  add(14.18, 14.24, 0, Math.min(WH, 1.35), 1.45, 3.97, 'metal');
+
+  // ---------- 8. RECEPTION (x: 15.56..19.26, z: 0.12..4.98) — 3.70 × 4.86 m! ----------
+  labels.push({t:'الاستقبال (3.70×4.86)', p:[17.41, CH+0.28, 2.55]});
+  // Zone 1 (Top half near entrance door): 6-seat Dining Table + back console
+  const dx = 17.55, dz = 1.05;
+  add(dx - 0.82, dx + 0.82, 0.72, 0.78, dz - 0.45, dz + 0.45, 'wood');
+  for (const sx of [-0.70, 0.70]) for (const sz of [-0.36, 0.36]) add(dx+sx-0.03, dx+sx+0.03, 0, 0.72, dz+sz-0.03, dz+sz+0.03, 'wood2');
+  for (const px of [dx - 0.54, dx, dx + 0.54]) {
+    for (const dir of [-1, 1]) {
+      const cz = dz + dir * 0.68;
+      add(px-0.20, px+0.20, 0, 0.45, cz-0.20, cz+0.20, 'sofa');
+      add(px-0.20, px+0.20, 0.45, 0.86, dir<0 ? cz-0.20 : cz+0.14, dir<0 ? cz-0.14 : cz+0.20, 'sofa2');
+    }
+  }
+  // Slim buffet on top wall
+  add(16.80, 18.30, 0.14, 0.80, 0.14, 0.42, 'wood');
+
+  // Zone 2 (Bottom half toward balcony): L/U-shaped Sofa along right wall + bottom + TV & AC on left wall (x=15.56)
+  // Long sofa arm along right wall x=19.26 (z=2.15..4.88)
+  add(18.36, 19.22, 0.08, 0.42, 2.15, 4.88, 'sofa');
+  add(19.02, 19.22, 0.42, 0.80, 2.15, 4.88, 'sofa2');
+  add(18.36, 19.22, 0.42, 0.62, 2.15, 2.31, 'sofa2');
+  // Return arm near bottom right
+  add(17.92, 18.36, 0.08, 0.42, 4.02, 4.88, 'sofa');
+  add(17.92, 18.36, 0.42, 0.76, 4.68, 4.88, 'sofa2');
+  // Lengthwise coffee table + rug
+  add(17.15, 17.75, 0.34, 0.40, 2.82, 3.92, 'marble');
+  add(17.20, 17.70, 0, 0.34, 2.88, 3.86, 'wood');
+  add(16.60, 18.45, 0, 0.015, 2.25, 4.55, 'rug', {layer:1});
+  // TV feature wall + floating console on staircase wall (x=15.56) facing the sofa!
+  add(15.58, 15.63, 0, Math.min(WH, 2.55), 2.35, 4.45, 'marble');
+  add(15.63, 15.68, 0.96, Math.min(WH, 1.78), 2.68, 4.12, 'tv');
+  add(15.63, 15.98, 0.28, 0.54, 2.45, 4.35, 'wood');
+  if (WALL_MODE === 'full') add(15.60, 15.84, 2.22, 2.52, 2.95, 3.85, 'ac');
+
+  // Corridor label
+  labels.push({t:'طرقة (عرض 1.00 م)', p:[9.20, CH+0.20, 0.62]});
+
+  return { boxes, lines, labels };
+}
+
+// ---------- math ----------
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const len=a=>Math.hypot(a[0],a[1],a[2]), norm=a=>{const l=len(a)||1;return[a[0]/l,a[1]/l,a[2]/l]};
+const LD = norm([0.38,0.85,0.42]);
+const FACES = [
+  {n:[1,0,0], v:[[1,0,0],[1,1,0],[1,1,1],[1,0,1]]}, {n:[-1,0,0], v:[[0,0,0],[0,0,1],[0,1,1],[0,1,0]]},
+  {n:[0,1,0], v:[[0,1,0],[0,1,1],[1,1,1],[1,1,0]]}, {n:[0,-1,0], v:[[0,0,0],[1,0,0],[1,0,1],[0,0,1]]},
+  {n:[0,0,1], v:[[0,0,1],[1,0,1],[1,1,1],[0,1,1]]}, {n:[0,0,-1], v:[[0,0,0],[0,1,0],[1,1,0],[1,0,0]]}
+];
+const shadeK = n => n[1] < 0 ? 0.5 : 0.62 + 0.38*Math.max(0, dot(n, LD)) + (n[0]!==0 ? 0.04 : 0);
+const hexRgb = h => { const n=parseInt(h.slice(1),16); return [(n>>16)&255,(n>>8)&255,n&255]; };
+const rgba = (c,k,a=1) => `rgba(${Math.min(255,Math.round(c[0]*k))},${Math.min(255,Math.round(c[1]*k))},${Math.min(255,Math.round(c[2]*k))},${a})`;
+function clip(poly){
+  const out=[];
+  for(let i=0;i<poly.length;i++){
+    const a=poly[i], b=poly[(i+1)%poly.length], ai=a[2]>=NEAR, bi=b[2]>=NEAR;
+    if(ai) out.push(a);
+    if(ai!==bi){ const t=(NEAR-a[2])/(b[2]-a[2]); out.push([a[0]+t*(b[0]-a[0]), a[1]+t*(b[1]-a[1]), NEAR]); }
+  }
+  return out;
+}
+
+// ---------- camera ----------
+const st = { yaw:0.28, pitch:0.72, dist:17.5, t:[9.7, 0.5, 2.55], fov:1.2 };
+function viewParams(name){
+  switch(name){
+    case 'top':  return {yaw:0, pitch:1.545, dist:20.5, t:[9.69, 0, 2.55], fov:1.35};
+    case 'rec':  return {yaw:0.42, pitch:0.68, dist:7.2, t:[17.4, 0.6, 2.6], fov:1.15};
+    case 'kb':   return {yaw:0.22, pitch:0.74, dist:8.2, t:[9.9, 0.5, 2.9], fov:1.15};
+    case 'bed2': return {yaw:0.25, pitch:0.70, dist:6.8, t:[5.3, 0.5, 3.0], fov:1.15};
+    case 'bed1': return {yaw:-0.38, pitch:0.68, dist:7.4, t:[1.8, 0.6, 2.6], fov:1.15};
+    default:     return {yaw:0.28, pitch:0.72, dist:17.5, t:[9.69, 0.5, 2.55], fov:1.2};
+  }
+}
+let anim=null;
+function goView(name, instant){
+  const to=viewParams(name);
+  if(instant){ Object.assign(st,to); st.t=[...to.t]; render(); return; }
+  const from={yaw:st.yaw,pitch:st.pitch,dist:st.dist,t:[...st.t],fov:st.fov};
+  let dy=to.yaw-from.yaw; while(dy>Math.PI) dy-=2*Math.PI; while(dy<-Math.PI) dy+=2*Math.PI;
+  const t0=performance.now(); cancelAnimationFrame(anim);
+  const step=now=>{
+    let k=Math.min(1,(now-t0)/650); k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    st.yaw=from.yaw+dy*k; st.pitch=from.pitch+(to.pitch-from.pitch)*k; st.dist=from.dist+(to.dist-from.dist)*k;
+    st.fov=from.fov+(to.fov-from.fov)*k; st.t=from.t.map((v,i)=>v+(to.t[i]-v)*k);
+    render(); if(k<1) anim=requestAnimationFrame(step);
+  };
+  anim=requestAnimationFrame(step);
+}
+
+// ---------- render ----------
+function render(){
+  const dpr=window.devicePixelRatio||1, w=cv.clientWidth, h=cv.clientHeight;
+  if(cv.width!==Math.round(w*dpr) || cv.height!==Math.round(h*dpr)){ cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr); }
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const light=document.documentElement.classList.contains('light');
+  const g=ctx.createLinearGradient(0,0,0,h);
+  if(light){ g.addColorStop(0,'#eef1f5'); g.addColorStop(1,'#dce2e9'); } else { g.addColorStop(0,'#171a20'); g.addColorStop(1,'#262b33'); }
+  ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+
+  const cp=Math.cos(st.pitch);
+  const C=[st.t[0]+st.dist*cp*Math.sin(st.yaw), st.t[1]+st.dist*Math.sin(st.pitch), st.t[2]+st.dist*cp*Math.cos(st.yaw)];
+  const Fw=norm(sub(st.t,C)), R=norm(cross(Fw,[0,1,0])), U=cross(R,Fw);
+  const fp=h*st.fov, cx=w/2, cy=h/2;
+  const toC=p=>{const d=sub(p,C); return [dot(d,R),dot(d,U),dot(d,Fw)];};
+  const P=c=>[cx+c[0]*fp/c[2], cy-c[1]*fp/c[2]];
+  const pal=STYLES[STYLE];
+
+  const faces=[];
+  for(const b of scene.boxes){
+    const col=hexRgb(pal[b.role]||'#ff00ff');
+    for(const f of FACES){
+      const pts=f.v.map(s=>[s[0]?b.b[0]:b.a[0], s[1]?b.b[1]:b.a[1], s[2]?b.b[2]:b.a[2]]);
+      const c=[(pts[0][0]+pts[2][0])/2,(pts[0][1]+pts[2][1])/2,(pts[0][2]+pts[2][2])/2];
+      if(dot(f.n,sub(C,c))<=1e-6) continue;
+      const cl=clip(pts.map(toC)); if(cl.length<3) continue;
+      faces.push({s:cl.map(P), d:len(sub(C,c)), l:b.layer, col, k:shadeK(f.n), a:b.alpha||1});
+    }
+  }
+  faces.sort((x,y)=>x.l-y.l || y.d-x.d);
+
+  const drawLines=()=>{
+    ctx.strokeStyle=rgba(hexRgb(pal.floor),0.70,0.45); ctx.lineWidth=1; ctx.beginPath();
+    for(const [a,b] of scene.lines){
+      let A=toC(a), B=toC(b);
+      if(A[2]<NEAR && B[2]<NEAR) continue;
+      if(A[2]<NEAR){ const t=(NEAR-A[2])/(B[2]-A[2]); A=A.map((v,i)=>v+t*(B[i]-v)); }
+      else if(B[2]<NEAR){ const t=(NEAR-B[2])/(A[2]-B[2]); B=B.map((v,i)=>v+t*(A[i]-v)); }
+      const pa=P(A), pb=P(B); ctx.moveTo(pa[0],pa[1]); ctx.lineTo(pb[0],pb[1]);
+    }
+    ctx.stroke();
+  };
+  let linesDone=false;
+  ctx.lineJoin='round';
+  for(const f of faces){
+    if(!linesDone && f.l>0){ drawLines(); linesDone=true; }
+    ctx.beginPath(); ctx.moveTo(f.s[0][0],f.s[0][1]);
+    for(let i=1;i<f.s.length;i++) ctx.lineTo(f.s[i][0],f.s[i][1]);
+    ctx.closePath();
+    ctx.fillStyle=rgba(f.col,f.k,f.a); ctx.fill();
+    if(f.a===1){ ctx.strokeStyle=rgba(f.col,f.k*0.80); ctx.lineWidth=0.6; ctx.stroke(); }
+  }
+  if(!linesDone) drawLines();
+
+  if(showLabels){
+    ctx.font='600 12px system-ui, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    for(const lb of scene.labels){
+      const c=toC(lb.p); if(c[2]<0.4) continue;
+      const s=P(c); if(s[0]<0||s[0]>w||s[1]<0||s[1]>h) continue;
+      const tw=ctx.measureText(lb.t).width+14;
+      ctx.fillStyle='rgba(18,20,24,0.82)';
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(s[0]-tw/2,s[1]-11,tw,22,11) : ctx.rect(s[0]-tw/2,s[1]-11,tw,22); ctx.fill();
+      ctx.fillStyle='#fff'; ctx.fillText(lb.t,s[0],s[1]+1);
+    }
+  }
+}
+
+// ---------- UI ----------
+let currentView='all';
+function refreshUI(){
+  $('styleTag').textContent=`الشقة كاملة 19.38×5.10 م • ${STYLES[STYLE].name} • ${WALL_MODE==='cut'?'حوائط مقطوعة':'حوائط كاملة'}`;
+  const pal=STYLES[STYLE];
+  $('swatches').innerHTML=['floor','floorTile','wall','sofa','wood','cab','bathTile','metal'].map(k=>`<span class="w-7 h-7 rounded-md border border-[var(--border)]" style="background:${pal[k]}"></span>`).join('');
+}
+function rebuild(){ scene=build(); refreshUI(); }
+function group(attr, cb){
+  document.querySelectorAll(`[data-${attr}]`).forEach(b=>b.onclick=()=>{
+    document.querySelectorAll(`[data-${attr}]`).forEach(x=>x.classList.toggle('on',x===b)); cb(b.dataset[attr]);
+  });
+}
+group('style', v=>{ STYLE=v; rebuild(); render(); });
+group('wall', v=>{ WALL_MODE=v; rebuild(); render(); });
+group('view', v=>{ currentView=v; goView(v); });
+$('lbl').onchange=e=>{ showLabels=e.target.checked; render(); };
+
+let drag=null;
+cv.addEventListener('pointerdown',e=>{ drag={x:e.clientX,y:e.clientY,btn:e.button}; cv.setPointerCapture(e.pointerId); cancelAnimationFrame(anim); });
+cv.addEventListener('pointermove',e=>{
+  if(!drag) return;
+  const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+  if(e.shiftKey || drag.btn===2){
+    const s=st.dist*0.0014;
+    st.t[0]-=(Math.cos(st.yaw)*dx + Math.sin(st.yaw)*dy)*s;
+    st.t[2]-=(-Math.sin(st.yaw)*dx + Math.cos(st.yaw)*dy)*s;
+  } else {
+    st.yaw-=dx*0.007;
+    st.pitch=Math.min(1.545,Math.max(0.05,st.pitch+dy*0.006));
+  }
+  drag={x:e.clientX,y:e.clientY,btn:drag.btn}; render();
+});
+cv.addEventListener('pointerup',()=>drag=null);
+cv.addEventListener('pointercancel',()=>drag=null);
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+cv.addEventListener('wheel',e=>{ e.preventDefault(); st.dist=Math.min(34,Math.max(2.5,st.dist*(1+e.deltaY*0.001))); render(); },{passive:false});
+cv.addEventListener('dblclick',()=>goView(currentView));
+new ResizeObserver(()=>render()).observe(cv);
+new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+
+rebuild(); goView('all',true);
+
+// ---------- Standalone mobile pinch-to-zoom, zoom buttons & theme toggle ----------
+(function(){
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+    document.documentElement.classList.add('light');
+  }
+  const tBtn = $('themeBtn');
+  if (tBtn) {
+    const syncT = () => { tBtn.textContent = document.documentElement.classList.contains('light') ? '🌙 الوضع الليلي' : '☀️ الوضع النهاري'; };
+    syncT();
+    tBtn.onclick = () => { document.documentElement.classList.toggle('light'); syncT(); render(); };
+  }
+  const zi = $('zIn'), zo = $('zOut'), zr = $('zRst');
+  if (zi) zi.onclick = () => { st.dist = Math.max(0.5, st.dist * 0.82); render(); };
+  if (zo) zo.onclick = () => { st.dist = Math.min(34, st.dist * 1.22); render(); };
+  if (zr) zr.onclick = () => goView(currentView);
+
+  // Two-finger pinch zoom for touch phones
+  const pts = new Map();
+  let lastPinch = null;
+  cv.addEventListener('pointerdown', e => { pts.set(e.pointerId, {x:e.clientX, y:e.clientY}); if (pts.size === 2) { drag = null; const a = [...pts.values()]; lastPinch = Math.hypot(a[0].x-a[1].x, a[0].y-a[1].y); } });
+  cv.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    if (pts.size === 2) {
+      drag = null;
+      const a = [...pts.values()], d = Math.hypot(a[0].x-a[1].x, a[0].y-a[1].y);
+      if (lastPinch && d > 10) { st.dist = Math.min(34, Math.max(0.5, st.dist * (lastPinch / d))); render(); }
+      lastPinch = d;
+    }
+  });
+  const endP = e => { pts.delete(e.pointerId); if (pts.size < 2) lastPinch = null; };
+  cv.addEventListener('pointerup', endP);
+  cv.addEventListener('pointercancel', endP);
+  render();
+})();
+
+</script>
+</body>
+</html>
+

@@ -1,0 +1,712 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تصميم 3D - الصالة والاستقبال (ركنة داير ما يدور تحت الشباك)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root {
+    --background: #14171c; --card: #1d2129; --foreground: #f2f4f8;
+    --muted-foreground: #9ca3af; --border: #2e3440;
+    --primary: #d4a359; --primary-foreground: #14171c;
+  }
+  html.light {
+    --background: #f3f4f6; --card: #ffffff; --foreground: #111827;
+    --muted-foreground: #4b5563; --border: #d1d5db;
+    --primary: #9a6b32; --primary-foreground: #ffffff;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--background); color: var(--foreground); line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  ul { margin: 0; padding: 0; list-style: none; }
+  h1 { margin: 0; }
+  p { margin: 0; }
+  button { font-family: inherit; cursor: pointer; }
+  input[type=checkbox] { accent-color: var(--primary); width: 16px; height: 16px; }
+
+  .p-2 { padding: 8px; } .p-2\.5 { padding: 10px; } .p-4 { padding: 16px; }
+  .px-3 { padding-inline: 12px; } .py-1 { padding-block: 4px; }
+  .mt-1 { margin-top: 4px; } .mt-2 { margin-top: 8px; } .mb-1 { margin-bottom: 4px; } .mb-2 { margin-bottom: 8px; }
+  .mx-auto { margin-inline: auto; } .max-w-6xl { max-width: 1152px; }
+  .w-full { width: 100%; } .w-7 { width: 28px; } .h-7 { height: 28px; }
+  .relative { position: relative; } .absolute { position: absolute; }
+  .top-4 { top: 16px; } .right-4 { right: 16px; }
+  .flex { display: flex; } .items-center { align-items: center; }
+  .grid { display: grid; }
+  .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gap-1 { gap: 4px; } .gap-2 { gap: 8px; } .gap-4 { gap: 16px; }
+  .space-y-1 > * + * { margin-top: 4px; } .space-y-4 > * + * { margin-top: 16px; }
+  .rounded-md { border-radius: 6px; } .rounded-lg { border-radius: 10px; }
+  .rounded-xl { border-radius: 14px; } .rounded-full { border-radius: 9999px; }
+  .border { border: 1px solid var(--border); }
+  .shadow-sm { box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+  .font-semibold { font-weight: 600; } .text-right { text-align: right; }
+  .text-xs { font-size: 12px; } .text-sm { font-size: 14px; } .text-xl { font-size: 20px; }
+  .leading-5 { line-height: 1.55; } .cursor-pointer { cursor: pointer; }
+  .text-amber-500 { color: #f59e0b; }
+  [class*="bg-[var(--background)]"] { background: var(--background); }
+  [class*="bg-[var(--card)]"] { background: var(--card); }
+  [class*="text-[var(--foreground)]"] { color: var(--foreground); }
+  [class*="text-[var(--muted-foreground)]"] { color: var(--muted-foreground); }
+  [class*="border-[var(--border)]"] { border-color: var(--border); }
+
+  #cv { touch-action: none; cursor: grab; display: block; width: 100%; height: 390px !important; }
+  #cv:active { cursor: grabbing; }
+  @media (min-width: 960px) {
+    [class*="lg:grid-cols-"] { grid-template-columns: 1fr 340px; }
+    #cv { height: 630px !important; }
+  }
+  .btn { border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 13px; transition: all .15s; background: var(--background); color: var(--foreground); }
+  .btn:hover { border-color: var(--primary); }
+  .btn.on { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); font-weight: 600; }
+  .inp { width: 100%; margin-top: 4px; padding: 6px 8px; border-radius: 7px; border: 1px solid var(--border); background: var(--background); color: var(--foreground); font-size: 13px; }
+  .hdr-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .zoom-bar { position: absolute; bottom: 16px; left: 16px; display: flex; gap: 6px; }
+  .zbtn { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); font-size: 16px; font-weight: 700; display: grid; place-items: center; opacity: 0.92; }
+  .zbtn:hover { border-color: var(--primary); }
+</style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4">
+<div class="max-w-6xl mx-auto space-y-4">
+
+  <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm">
+    <div class="hdr-row"><h1 class="text-xl font-semibold">🛋️ الصالة والاستقبال — تصميم 3D (ركنة داير ما يدور تحت الشباك)</h1><div style="display:flex;gap:8px;align-items:center"><a href="index.html" class="btn" style="text-decoration:none">🏠 الرئيسية</a><button id="themeBtn" class="btn">☀️ الوضع النهاري</button></div></div>
+    <p class="text-sm text-[var(--muted-foreground)] mt-1">ركنة لافة تحت الشباك + شاشة وتكييف قصادها + سفرة قدام الباب • اسحب بالماوس عشان تلف • العجلة للتقريب</p>
+  </div>
+
+  <div class="grid gap-4 lg:grid-cols-[1fr_340px]">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-2 shadow-sm relative">
+      <canvas id="cv" class="w-full rounded-lg" style="height:650px"></canvas>
+      <div id="styleTag" class="absolute top-4 right-4 text-xs px-3 py-1 rounded-full bg-[var(--card)] border border-[var(--border)]"></div>
+      <div class="zoom-bar"><button id="zIn" class="zbtn" title="تقريب">+</button><button id="zOut" class="zbtn" title="تبعيد">−</button><button id="zRst" class="zbtn" title="إعادة المنظر">↺</button></div>
+    </div>
+
+    <aside class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm space-y-4 text-sm">
+      <div>
+        <div class="font-semibold mb-2">📐 المقاسات والأعمدة والعفش (متر)</div>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="text-xs text-[var(--muted-foreground)]">عرض الصالة الكلي
+            <input id="inW" type="number" step="0.05" min="2.6" max="5.5" value="3.30" class="inp">
+          </label>
+          <label class="text-xs text-[var(--muted-foreground)]">طول الصالة الكلي
+            <input id="inL" type="number" step="0.05" min="4.8" max="9" value="6.00" class="inp">
+          </label>
+          <label class="text-xs text-[var(--muted-foreground)]">المسافة بين العمودين
+            <input id="inColGap" type="number" step="0.05" min="1.2" max="5.5" value="2.60" class="inp">
+          </label>
+          <label class="text-xs text-[var(--muted-foreground)]">طول ضلع الركنة الطويل
+            <input id="inSofaL" type="number" step="0.1" min="2.0" max="4.0" value="2.90" class="inp">
+          </label>
+        </div>
+
+        <div id="colCalc" class="mt-2 p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs leading-5"></div>
+        <button id="apply" class="btn w-full mt-2">تطبيق المقاسات</button>
+      </div>
+
+      <div>
+        <div class="font-semibold mb-2">🍽️ السفرة والترابيزة</div>
+        <div class="text-xs text-[var(--muted-foreground)] mb-1">عدد كراسي السفرة</div>
+        <div class="grid grid-cols-3 gap-2 mb-2">
+          <button class="btn" data-seats="4">٤ كراسي</button>
+          <button class="btn on" data-seats="6">٦ كراسي</button>
+          <button class="btn" data-seats="8">٨ كراسي</button>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)] mb-1">اتجاه السفرة قدام الباب</div>
+        <div class="grid grid-cols-2 gap-2 mb-2">
+          <button class="btn on" data-dindir="x">بالطول قدام الباب</button>
+          <button class="btn" data-dindir="z">بطول الصالة</button>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)] mb-1">اتجاه ترابيزة الركنة</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button class="btn on" data-ctdir="z">بالطول (مع الركنة)</button>
+          <button class="btn" data-ctdir="x">بالعرض</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="font-semibold mb-2">🎨 الستايل</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button class="btn on" data-style="warm">عصري دافئ</button>
+          <button class="btn" data-style="neo">نيو كلاسيك</button>
+        </div>
+        <div id="swatches" class="flex gap-1 mt-2"></div>
+      </div>
+
+      <div>
+        <div class="font-semibold mb-2">📷 المناظر</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button class="btn on" data-view="iso">منظور عام</button>
+          <button class="btn" data-view="top">مسقط أفقي</button>
+          <button class="btn" data-view="door">من الباب (على السفرة)</button>
+          <button class="btn" data-view="sofa">من الركنة للشاشة</button>
+          <button class="btn" data-view="toWin">ناحية الشباك (الركنة)</button>
+          <button class="btn" data-view="toBack">ناحية الخلف (السفرة)</button>
+        </div>
+        <label class="flex items-center gap-2 mt-2 cursor-pointer">
+          <input type="checkbox" id="lbl" checked> إظهار أسماء القطع
+        </label>
+      </div>
+
+      <div>
+        <div class="font-semibold mb-2">📋 فحص المقاسات والتأسيس</div>
+        <ul id="facts" class="space-y-1 text-xs text-[var(--muted-foreground)] leading-5"></ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+const H = 2.85, BD = 1.0, NEAR = 0.05;
+let STYLE = 'warm', SEATS = 6, DIN_DIR = 'x', CT_DIR = 'z';
+let W = 3.3, L = 6.0, COL_GAP = 2.6, SOFA_L = 2.9, showLabels = true, scene;
+
+const STYLES = {
+  warm: { name:'عصري دافئ', floor:'#d6c7b4', wall:'#ece4d8', col:'#d5c9b8', door:'#7a573c', glass:'#b9dcef', frame:'#3a3a3a',
+    sofa:'#c7b59e', sofa2:'#b6a187', cushion:'#7d5d42', wood:'#6e492e', wood2:'#8a6040', marble:'#efeae2',
+    panel:'#694a33', slat:'#543926', metal:'#b58b4c', rug:'#ddd1c0', tv:'#121212', ac:'#f7f8fa', acVent:'#2d323a',
+    curtain:'#f0e7d8', plant:'#55824a', molding:'#dfd5c7', tableTop:'#785134', chair:'#cbbba5', light:'#fff4d2', mirror:'#cad4d9' },
+  neo: { name:'نيو كلاسيك', floor:'#e5e2dc', wall:'#f5f3ef', col:'#e2dfd8', door:'#f3f0ea', glass:'#b9dcef', frame:'#e8e8e8',
+    sofa:'#c5cbd2', sofa2:'#b1b9c2', cushion:'#7c8896', wood:'#f2efe9', wood2:'#dedad2', marble:'#faf8f5',
+    panel:'#ece8e0', slat:'#e2ddd4', metal:'#c8a24a', rug:'#b5bdc6', tv:'#121212', ac:'#ffffff', acVent:'#374151',
+    curtain:'#e2e6eb', plant:'#55824a', molding:'#e4e0d8', tableTop:'#f5f3ef', chair:'#d3d8de', light:'#fff6db', mirror:'#d5dee3' }
+};
+
+// ---------- helpers ----------
+function frame(add, a0, a1, y0, y1, pos, axis, o={}){
+  if (a1 - a0 < 0.14 || y1 - y0 < 0.14) return;
+  const t=0.03, d=0.015;
+  if (axis==='z' || axis==='z-'){
+    const z0 = axis==='z-' ? pos-d : pos, z1 = axis==='z-' ? pos : pos+d;
+    add(a0,a1,y0,y0+t,z0,z1,'molding',o); add(a0,a1,y1-t,y1,z0,z1,'molding',o);
+    add(a0,a0+t,y0,y1,z0,z1,'molding',o); add(a1-t,a1,y0,y1,z0,z1,'molding',o);
+  } else {
+    const x0 = axis==='x-' ? pos-d : pos, x1 = axis==='x-' ? pos : pos+d;
+    add(x0,x1,y0,y0+t,a0,a1,'molding',o); add(x0,x1,y1-t,y1,a0,a1,'molding',o);
+    add(x0,x1,y0,y1,a0,a0+t,'molding',o); add(x0,x1,y0,y1,a1-t,a1,'molding',o);
+  }
+}
+
+function drawChair(add, cx, cz, dir){
+  const w = 0.44, d = 0.44;
+  add(cx-w/2, cx+w/2, 0.42, 0.48, cz-d/2, cz+d/2, 'chair');
+  for (const sx of [-1,1]) for (const sz of [-1,1]) {
+    add(cx+sx*(w/2-0.05)-0.02, cx+sx*(w/2-0.05)+0.02, 0, 0.42, cz+sz*(d/2-0.05)-0.02, cz+sz*(d/2-0.05)+0.02, 'wood');
+  }
+  const t = 0.06;
+  if (dir==='x+') add(cx-w/2, cx-w/2+t, 0.48, 0.88, cz-d/2, cz+d/2, 'chair');
+  else if (dir==='x-') add(cx+w/2-t, cx+w/2, 0.48, 0.88, cz-d/2, cz+d/2, 'chair');
+  else if (dir==='z+') add(cx-w/2, cx+w/2, 0.48, 0.88, cz-d/2, cz-d/2+t, 'chair');
+  else add(cx-w/2, cx+w/2, 0.48, 0.88, cz+d/2-t, cz+d/2, 'chair');
+}
+
+function drawDining(add, cx, cz, tw, tl, seats, dir){
+  // dir='x': long axis along x (extends away from doorway x=0 across the room)
+  // dir='z': long axis along z (parallel to long walls)
+  const x0 = dir==='x' ? cx - tl/2 : cx - tw/2;
+  const x1 = dir==='x' ? cx + tl/2 : cx + tw/2;
+  const z0 = dir==='x' ? cz - tw/2 : cz - tl/2;
+  const z1 = dir==='x' ? cz + tw/2 : cz + tl/2;
+  add(x0, x1, 0.73, 0.78, z0, z1, 'tableTop', {label:`سفرة ${seats} كراسي`, lp:[cx, 0.96, cz]});
+  add(x0+0.12, x0+0.20, 0, 0.73, z0+0.10, z0+0.18, 'wood');
+  add(x1-0.20, x1-0.12, 0, 0.73, z0+0.10, z0+0.18, 'wood');
+  add(x0+0.12, x0+0.20, 0, 0.73, z1-0.18, z1-0.10, 'wood');
+  add(x1-0.20, x1-0.12, 0, 0.73, z1-0.18, z1-0.10, 'wood');
+  // Chandelier centered over dining table
+  add(cx-0.015, cx+0.015, 2.15, H, cz-0.015, cz+0.015, 'metal');
+  if (dir==='x') {
+    add(cx-0.45, cx+0.45, 2.08, 2.15, cz-0.06, cz+0.06, 'metal');
+    add(cx-0.42, cx+0.42, 2.04, 2.08, cz-0.05, cz+0.05, 'light');
+  } else {
+    add(cx-0.06, cx+0.06, 2.08, 2.15, cz-0.45, cz+0.45, 'metal');
+    add(cx-0.05, cx+0.05, 2.04, 2.08, cz-0.42, cz+0.42, 'light');
+  }
+  const sideCount = seats===4 ? 2 : 3;
+  const hasHeads = seats >= 8;
+  if (dir==='x') {
+    for (let i=0; i<sideCount; i++) {
+      const f = (i + 0.5) / sideCount;
+      const px = x0 + f * (x1 - x0);
+      drawChair(add, px, z0 - 0.28, 'z+');
+      drawChair(add, px, z1 + 0.28, 'z-');
+    }
+    if (hasHeads) {
+      drawChair(add, x0 - 0.28, cz, 'x+');
+      drawChair(add, x1 + 0.28, cz, 'x-');
+    }
+  } else {
+    for (let i=0; i<sideCount; i++) {
+      const f = (i + 0.5) / sideCount;
+      const pz = z0 + f * (z1 - z0);
+      drawChair(add, x0 - 0.28, pz, 'x+');
+      drawChair(add, x1 + 0.28, pz, 'x-');
+    }
+    if (hasHeads) {
+      drawChair(add, cx, z0 - 0.28, 'z+');
+      drawChair(add, cx, z1 + 0.28, 'z-');
+    }
+  }
+}
+
+// ---------- scene ----------
+// Coordinates:
+// z = 0: solid back wall (Photo 1 straight ahead), two concrete columns left & right
+// z = L: window wall (Photo 2 straight ahead), piers stepping in on both sides
+// x = 0: LEFT in Photo 1 / RIGHT in Photo 2 (doorway near z=0; NOW holds the U-shaped wrap-around sofa!)
+// x = W: RIGHT in Photo 1 / LEFT in Photo 2 (has existing AC drain chase; NOW holds the 65" TV wall + Split AC!)
+function build(){
+  const T = 0.12, boxes = [], lines = [], meta = {};
+  const add = (x0,x1,y0,y1,z0,z1,role,o={}) => { const b = Object.assign({a:[x0,y0,z0], b:[x1,y1,z1], role, layer:3}, o); boxes.push(b); return b; };
+
+  // Window bay piers matching Photo 2
+  const Lm = +(L - BD).toFixed(3);
+  const pierR = Math.min(0.32, Math.max(0.22, W * 0.09));
+  const pierL = Math.min(0.42, Math.max(0.28, W * 0.12));
+  const bx0 = +pierR.toFixed(3), bx1 = +(W - pierL).toFixed(3), BW = +(bx1 - bx0).toFixed(3);
+  meta.Lm = Lm; meta.bx0 = bx0; meta.bx1 = bx1; meta.BW = BW;
+
+  // Back concrete columns (auto-calculated from W and COL_GAP)
+  const effGap = Math.min(W, Math.max(1.0, COL_GAP));
+  const totalCols = Math.max(0, +(W - effGap).toFixed(4));
+  const colW = totalCols / 2;
+  const colD = colW > 0.01 ? Math.max(0.30, Math.min(0.55, colW + 0.05)) : 0;
+  meta.effGap = effGap; meta.totalCols = totalCols; meta.colW = colW; meta.colD = colD;
+
+  const WALL = {
+    B:  {n:[0,0,1],  p:[0,0,0]},
+    Lw: {n:[1,0,0],  p:[0,0,0]},
+    R:  {n:[-1,0,0], p:[W,0,0]},
+    FL: {n:[0,0,-1], p:[0,0,Lm]},
+    FR: {n:[0,0,-1], p:[0,0,Lm]},
+    SL: {n:[1,0,0],  p:[bx0,0,0]},
+    SR: {n:[-1,0,0], p:[bx1,0,0]},
+    E:  {n:[0,0,-1], p:[0,0,L]}
+  };
+  const wl = (x0,x1,y0,y1,z0,z1,w,role='wall',o={}) => add(x0,x1,y0,y1,z0,z1,role,Object.assign({layer:2},WALL[w],o));
+  const on = w => WALL[w];
+
+  // Floors
+  add(0,W,-0.06,0,0,Lm,'floor',{layer:0});
+  add(bx0,bx1,-0.06,0,Lm,L,'floor',{layer:0});
+  for(let z=0.6; z<L; z+=0.6){
+    const xa = z>Lm ? bx0 : 0, xb = z>Lm ? bx1 : W;
+    lines.push([[xa,0.002,z],[xb,0.002,z]]);
+  }
+  for(let x=0.6; x<W; x+=0.6){
+    const zb = (x>=bx0 && x<=bx1) ? L : Lm;
+    lines.push([[x,0.002,0],[x,0.002,zb]]);
+  }
+
+  // Back wall
+  wl(-T,W+T,0,H,-T,0,'B');
+
+  // Doorway on x=0 right next to back-left concrete column (exact match to Photo 1)
+  const dw = 0.90, dh = 2.15;
+  const dz0 = Math.max(0.35, colD + 0.05), dz1 = dz0 + dw;
+  meta.dz0 = dz0; meta.dz1 = dz1;
+  wl(-T,0,0,H,0,dz0,'Lw'); wl(-T,0,0,H,dz1,Lm+T,'Lw'); wl(-T,0,dh,H,dz0,dz1,'Lw');
+  wl(-0.08,0.01,0,dh,dz0-0.03,dz0+0.02,'Lw','door',{label:'مدخل الصالة', lp:[0.12,2.28,(dz0+dz1)/2]});
+  wl(-0.08,0.01,0,dh,dz1-0.02,dz1+0.03,'Lw','door');
+  wl(-0.08,0.01,dh-0.03,dh+0.03,dz0-0.03,dz1+0.03,'Lw','door');
+
+  // TV + AC wall (x = W: RIGHT in Photo 1, LEFT in Photo 2)
+  wl(W,W+T,0,H,0,Lm+T,'R');
+
+  // Window bay piers + window wall
+  wl(-T,bx0,0,H,Lm,Lm+T,'FL');
+  wl(bx0-T,bx0,0,H,Lm+T,L+T,'SL');
+  wl(bx1,W+T,0,H,Lm,Lm+T,'FR');
+  wl(bx1,bx1+T,0,H,Lm+T,L+T,'SR');
+  const wx0 = bx0 + 0.30, wx1 = bx1 - 0.30, sill = 0.94, top = 2.38;
+  wl(bx0-T,wx0,0,H,L,L+T,'E'); wl(wx1,bx1+T,0,H,L,L+T,'E');
+  wl(wx0,wx1,0,sill,L,L+T,'E'); wl(wx0,wx1,top,H,L,L+T,'E');
+  wl(wx0,wx1,sill,top,L+0.05,L+0.07,'E','glass',{alpha:0.45});
+  wl((wx0+wx1)/2-0.03,(wx0+wx1)/2+0.03,sill,top,L+0.03,L+0.09,'E','frame');
+  add(bx0+0.02,bx1-0.02,2.68,2.72,L-0.14,L-0.04,'metal',on('E'));
+  add(bx0+0.03,bx0+0.34,0.03,2.68,L-0.12,L-0.05,'curtain',on('E'));
+  add(bx1-0.34,bx1-0.03,0.03,2.68,L-0.12,L-0.05,'curtain',on('E'));
+
+  // Back concrete columns
+  if (colW > 0.01) {
+    const colLbl = 'عمود ' + Math.round(colW*100) + ' سم';
+    add(0, colW, 0, H, 0, colD, 'col', {label: colLbl, lp: [colW/2, 2.5, colD+0.06]});
+    add(W - colW, W, 0, H, 0, colD, 'col', {label: colLbl, lp: [W - colW/2, 2.5, colD+0.06]});
+  }
+
+  // ===== ZONE 1 (Back / Doorway): Console + Mirror between columns & Dining table =====
+  const bufW = Math.min(Math.max(0.8, effGap - 0.20), 1.50);
+  const bufD = 0.28;
+  add(W/2 - bufW/2, W/2 + bufW/2, 0.14, 0.82, 0.02, bufD, 'wood', {label:'كونسول/بوفيه', lp:[W/2, 0.96, 0.20]});
+  add(W/2 - 0.44, W/2 + 0.44, 1.04, 1.92, 0.01, 0.03, 'metal', on('B'));
+  add(W/2 - 0.41, W/2 + 0.41, 1.07, 1.89, 0.03, 0.04, 'mirror', on('B'));
+  if (STYLE==='neo' && effGap > 1.4) {
+    frame(add, colW+0.10, W-colW-0.10, 0.95, 2.40, 0, 'z', on('B'));
+  }
+
+  const tableLen = SEATS===4 ? 1.25 : (SEATS===6 ? 1.65 : 1.80);
+  const tableWid = SEATS===4 ? 0.85 : (SEATS===6 ? 0.90 : 0.95);
+  const headExtra = SEATS >= 8 ? 0.50 : 0;
+
+  let dinX, dinZ, dinEnd;
+  if (DIN_DIR === 'x') {
+    // Table extends from doorway x=0 across toward x=W ("بالطول قدام الباب")
+    const maxTL = Math.min(tableLen, W - 1.10);
+    const effTL = Math.max(1.05, maxTL);
+    dinX = Math.min(W - effTL/2 - headExtra - 0.45, Math.max(0.75 + headExtra + effTL/2, W * 0.53));
+    dinZ = bufD + 0.55 + tableWid / 2;
+    drawDining(add, dinX, dinZ, tableWid, effTL, SEATS, 'x');
+    dinEnd = dinZ + tableWid/2 + 0.50;
+    meta.doorClear = (dinX - effTL/2) - headExtra;
+    meta.dinSideClear = dinZ - tableWid/2 - bufD;
+  } else {
+    // Table runs lengthwise along room z
+    dinX = Math.min(W - tableWid/2 - 0.62, Math.max(0.95 + tableWid/2, W * 0.55));
+    const dinStart = bufD + 0.22 + headExtra;
+    dinZ = dinStart + tableLen / 2;
+    drawDining(add, dinX, dinZ, tableWid, tableLen, SEATS, 'z');
+    dinEnd = dinZ + tableLen/2 + headExtra;
+    meta.doorClear = (dinX - tableWid/2) - 0.50;
+    meta.dinSideClear = Math.min(dinX - tableWid/2, W - (dinX + tableWid/2));
+  }
+  meta.dinX = dinX; meta.dinZ = dinZ;
+
+  // ===== ZONE 2 (Window half): WRAP-AROUND U-SOFA (x=0 + UNDER WINDOW + far-left return) & TV + AC on x=W =====
+  const sd = 0.88; // sofa depth
+  const backZ = L - 0.14; // leaves 14cm behind sofa for floor-to-ceiling curtains!
+  const winSeatZ0 = backZ - sd; // front edge of the under-window sofa section
+  // Long right-wall section (along x=0 in 3D = RIGHT wall in Photo 2, LEFT wall in Photo 1)
+  const maxSofaL = Math.max(2.0, (backZ - dinEnd) - 0.35);
+  const sLen = Math.min(SOFA_L, maxSofaL);
+  const sofaZ0 = Math.max(dinEnd + 0.32, backZ - sLen);
+  const mainEndZ = Lm - 0.02;
+  meta.sofaCenterZ = (sofaZ0 + winSeatZ0) / 2;
+
+  // 1) Long arm along x=0 wall (from sofaZ0 to window pier Lm)
+  if (mainEndZ - sofaZ0 > 0.35) {
+    add(0.04, 0.04 + sd, 0.08, 0.42, sofaZ0, mainEndZ, 'sofa', {label:`ركنة داير ما يدور (${sLen.toFixed(1)} م)`, lp:[0.50, 0.96, (sofaZ0+mainEndZ)/2]});
+    add(0.04, 0.24, 0.42, 0.78, sofaZ0, mainEndZ, 'sofa2');
+    add(0.04, 0.04 + sd, 0.42, 0.62, sofaZ0, sofaZ0 + 0.16, 'sofa2'); // front arm
+    for (let z = sofaZ0 + 0.28; z < mainEndZ - 0.32; z += 0.62) {
+      add(0.24, 0.36, 0.42, 0.66, z, z + 0.36, 'cushion');
+    }
+  }
+  // 2) Connector inside window bay right side (x = bx0 .. bx0 + sd, z = mainEndZ .. winSeatZ0)
+  if (winSeatZ0 > mainEndZ - 0.05) {
+    add(bx0 + 0.03, bx0 + 0.03 + sd, 0.08, 0.42, mainEndZ - 0.04, winSeatZ0 + 0.04, 'sofa');
+    add(bx0 + 0.03, bx0 + 0.22, 0.42, 0.78, mainEndZ - 0.04, winSeatZ0 + 0.04, 'sofa2');
+  }
+  // 3) Under-window wrap section (spans the FULL window bay width bx0 .. bx1 right below sill 0.94m!)
+  add(bx0 + 0.03, bx1 - 0.03, 0.08, 0.42, winSeatZ0, backZ, 'sofa', {label:'تحت الشباك (لافة)', lp:[(bx0+bx1)/2, 0.92, (winSeatZ0+backZ)/2]});
+  add(bx0 + 0.03, bx1 - 0.03, 0.42, 0.78, backZ - 0.20, backZ, 'sofa2');
+  // Cushions under window
+  const bayMid = (bx0 + bx1) / 2;
+  add(bayMid - 0.52, bayMid - 0.14, 0.42, 0.66, backZ - 0.32, backZ - 0.20, 'cushion');
+  add(bayMid + 0.14, bayMid + 0.52, 0.42, 0.66, backZ - 0.32, backZ - 0.20, 'cushion');
+
+  // 4) Far-left wrap-around return / chaise (along x = bx1 inside window bay, turning back toward the room!)
+  const retZ0 = Math.max(Lm - 0.30, winSeatZ0 - 0.68);
+  const retX0 = bx1 - 0.03 - sd;
+  if (retX0 > bx0 + sd + 0.40) {
+    add(retX0, bx1 - 0.03, 0.08, 0.42, retZ0, winSeatZ0 + 0.04, 'sofa');
+    add(bx1 - 0.22, bx1 - 0.03, 0.42, 0.78, Math.max(Lm, retZ0), winSeatZ0 + 0.04, 'sofa2');
+    add(retX0, bx1 - 0.03, 0.42, 0.60, retZ0, retZ0 + 0.14, 'sofa2'); // chaise end arm
+  }
+
+  // Coffee table inside the wrap-around sofa (default: LENGTHWISE along z!)
+  const ctW = CT_DIR === 'z' ? 0.58 : 1.02;
+  const ctL = CT_DIR === 'z' ? 1.12 : 0.60;
+  const ctX = Math.min(W - 0.45 - 0.55 - ctW/2, Math.max(0.04 + sd + 0.42 + ctW/2, W * 0.48));
+  const ctZ = Math.min(winSeatZ0 - 0.45 - ctL/2, Math.max(sofaZ0 + 0.35 + ctL/2, (sofaZ0 + winSeatZ0) / 2));
+  add(ctX - ctW/2, ctX + ctW/2, 0.34, 0.40, ctZ - ctL/2, ctZ + ctL/2, 'marble', {label:'ترابيزة وسط ' + (CT_DIR==='z'?'(بالطول)':'(بالعرض)'), lp:[ctX, 0.56, ctZ]});
+  for (const sx of [-1,1]) for (const sz of [-1,1]) {
+    add(ctX + sx*(ctW/2-0.06)-0.02, ctX + sx*(ctW/2-0.06)+0.02, 0, 0.34, ctZ + sz*(ctL/2-0.06)-0.02, ctZ + sz*(ctL/2-0.06)+0.02, 'metal');
+  }
+  // Area rug
+  add(0.25, Math.min(W - 0.45, ctX + ctW/2 + 0.45), 0, 0.012, sofaZ0 + 0.05, Math.min(Lm - 0.05, winSeatZ0 + 0.15), 'rug', {layer:1});
+
+  // ===== TV FEATURE WALL + SPLIT AC on x = W wall (LEFT in Photo 2, RIGHT in Photo 1) =====
+  const tvMaxZ = Math.min(Lm - 0.08, retZ0 - 0.14);
+  const tvCenter = Math.min(tvMaxZ - 0.95, Math.max(dinEnd + 0.95, ctZ));
+  const tv0 = Math.max(dinEnd + 0.15, tvCenter - 1.02);
+  const tv1 = Math.min(Lm - 0.06, tvCenter + 1.02);
+  meta.tvCenter = (tv0 + tv1) / 2;
+
+  add(W - 0.04, W, 0, 2.68, tv0, tv1, 'marble', Object.assign({label:'بانوه الشاشة', lp:[W - 0.12, 2.44, meta.tvCenter]}, on('R')));
+  if (STYLE === 'warm') {
+    for (let z = tv0 + 0.02; z < meta.tvCenter - 0.74; z += 0.07) add(W - 0.065, W - 0.04, 0, 2.68, z, z+0.035, 'slat', on('R'));
+    for (let z = meta.tvCenter + 0.74; z < tv1 - 0.03; z += 0.07) add(W - 0.065, W - 0.04, 0, 2.68, z, z+0.035, 'slat', on('R'));
+  } else {
+    frame(add, tv0+0.08, tv1-0.08, 0.70, 2.50, W - 0.04, 'x-', on('R'));
+  }
+  add(W - 0.085, W - 0.04, 1.02, 1.84, meta.tvCenter - 0.72, meta.tvCenter + 0.72, 'tv', Object.assign({label:'شاشة ٦٥ بوصة', lp:[W - 0.16, 1.98, meta.tvCenter]}, on('R')));
+  add(W - 0.40, W - 0.04, 0.28, 0.54, tv0 + 0.04, tv1 - 0.04, 'wood', Object.assign({label:'وحدة TV معلّقة', lp:[W - 0.24, 0.66, meta.tvCenter - 0.45]}, on('R')));
+
+  // Split AC high on x=W wall right at the existing plastered drain chase (just above/beside TV so it cools both zones!)
+  const acZ = Math.max(dinEnd + 0.10, Math.min(tv0 + 0.45, L * 0.50));
+  add(W - 0.24, W, 2.26, 2.56, acZ - 0.46, acZ + 0.46, 'ac', Object.assign({label:'تكييف سبلت (على التأسيس)', lp:[W - 0.16, 2.68, acZ]}, on('R')));
+  add(W - 0.245, W - 0.235, 2.30, 2.36, acZ - 0.40, acZ + 0.40, 'acVent', on('R'));
+
+  // Metrics
+  meta.sofaToDin = sofaZ0 - dinEnd;
+  meta.viewDist = (W - 0.08) - (0.04 + sd/2);
+  meta.walkway = (W - 0.40) - (ctX + ctW/2);
+  meta.sofaToCt = (ctX - ctW/2) - (0.04 + sd);
+  return { boxes, lines, ...meta };
+}
+
+// ---------- math ----------
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const len=a=>Math.hypot(a[0],a[1],a[2]), norm=a=>{const l=len(a)||1;return[a[0]/l,a[1]/l,a[2]/l]};
+const LD = norm([0.35,0.85,0.45]);
+const FACES = [
+  {n:[1,0,0], v:[[1,0,0],[1,1,0],[1,1,1],[1,0,1]]}, {n:[-1,0,0], v:[[0,0,0],[0,0,1],[0,1,1],[0,1,0]]},
+  {n:[0,1,0], v:[[0,1,0],[0,1,1],[1,1,1],[1,1,0]]}, {n:[0,-1,0], v:[[0,0,0],[1,0,0],[1,0,1],[0,0,1]]},
+  {n:[0,0,1], v:[[0,0,1],[1,0,1],[1,1,1],[0,1,1]]}, {n:[0,0,-1], v:[[0,0,0],[0,1,0],[1,1,0],[1,0,0]]}
+];
+const shadeK = n => n[1] < 0 ? 0.5 : 0.6 + 0.4*Math.max(0, dot(n, LD)) + (n[0]!==0 ? 0.04 : 0);
+const hexRgb = h => { const n=parseInt(h.slice(1),16); return [(n>>16)&255,(n>>8)&255,n&255]; };
+const rgba = (c,k,a=1) => `rgba(${Math.min(255,Math.round(c[0]*k))},${Math.min(255,Math.round(c[1]*k))},${Math.min(255,Math.round(c[2]*k))},${a})`;
+function clip(poly){
+  const out=[];
+  for(let i=0;i<poly.length;i++){
+    const a=poly[i], b=poly[(i+1)%poly.length], ai=a[2]>=NEAR, bi=b[2]>=NEAR;
+    if(ai) out.push(a);
+    if(ai!==bi){ const t=(NEAR-a[2])/(b[2]-a[2]); out.push([a[0]+t*(b[0]-a[0]), a[1]+t*(b[1]-a[1]), NEAR]); }
+  }
+  return out;
+}
+
+// ---------- camera ----------
+const st = { yaw:0.72, pitch:0.75, dist:9.5, t:[0,0,0], fov:1.15 };
+function viewParams(name){
+  const s=scene, m=W/2, lz=L/2;
+  const fromTo=(c,t,fov)=>{ const o=sub(c,t), d=len(o); return {yaw:Math.atan2(o[0],o[2]), pitch:Math.asin(o[1]/d), dist:d, t, fov}; };
+  switch(name){
+    case 'top':    return {yaw:0, pitch:1.535, dist:Math.max(9, L*1.55), t:[m,0,lz], fov:1.25};
+    case 'door':   return fromTo([0.28,1.62,(s.dz0+s.dz1)/2],[W-0.4,0.95,s.dinZ+0.15],0.56);
+    case 'sofa':   return fromTo([0.52,1.15,s.sofaCenterZ],[W-0.08,1.3,s.tvCenter],0.62);
+    case 'toWin':  return fromTo([m,1.62,1.5],[m,1.05,L],0.58);
+    case 'toBack': return fromTo([m,1.62,L-1.2],[m,1.05,0.2],0.58);
+    default:       return {yaw:0.72, pitch:0.75, dist:Math.max(8,(W+L)*0.92+1), t:[m,0.8,lz], fov:1.15};
+  }
+}
+let anim=null;
+function goView(name, instant){
+  const to=viewParams(name);
+  if(instant){ Object.assign(st,to); st.t=[...to.t]; render(); return; }
+  const from={yaw:st.yaw,pitch:st.pitch,dist:st.dist,t:[...st.t],fov:st.fov};
+  let dy=to.yaw-from.yaw; while(dy>Math.PI) dy-=2*Math.PI; while(dy<-Math.PI) dy+=2*Math.PI;
+  const t0=performance.now(); cancelAnimationFrame(anim);
+  const step=now=>{
+    let k=Math.min(1,(now-t0)/650); k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    st.yaw=from.yaw+dy*k; st.pitch=from.pitch+(to.pitch-from.pitch)*k; st.dist=from.dist+(to.dist-from.dist)*k;
+    st.fov=from.fov+(to.fov-from.fov)*k; st.t=from.t.map((v,i)=>v+(to.t[i]-v)*k);
+    render(); if(k<1) anim=requestAnimationFrame(step);
+  };
+  anim=requestAnimationFrame(step);
+}
+
+// ---------- render ----------
+function render(){
+  const dpr=window.devicePixelRatio||1, w=cv.clientWidth, h=cv.clientHeight;
+  if(cv.width!==Math.round(w*dpr) || cv.height!==Math.round(h*dpr)){ cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr); }
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const light=document.documentElement.classList.contains('light');
+  const g=ctx.createLinearGradient(0,0,0,h);
+  if(light){ g.addColorStop(0,'#eef1f5'); g.addColorStop(1,'#dce2e9'); } else { g.addColorStop(0,'#1c1f25'); g.addColorStop(1,'#2b3038'); }
+  ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+
+  const cp=Math.cos(st.pitch);
+  const C=[st.t[0]+st.dist*cp*Math.sin(st.yaw), st.t[1]+st.dist*Math.sin(st.pitch), st.t[2]+st.dist*cp*Math.cos(st.yaw)];
+  const Fw=norm(sub(st.t,C)), R=norm(cross(Fw,[0,1,0])), U=cross(R,Fw);
+  const fp=h*st.fov, cx=w/2, cy=h/2;
+  const toC=p=>{const d=sub(p,C); return [dot(d,R),dot(d,U),dot(d,Fw)];};
+  const P=c=>[cx+c[0]*fp/c[2], cy-c[1]*fp/c[2]];
+  const pal=STYLES[STYLE];
+
+  const faces=[];
+  for(const b of scene.boxes){
+    b.vis = !(b.n && dot(sub(C,b.p),b.n) < 0);
+    if(!b.vis) continue;
+    const col=hexRgb(pal[b.role]||'#ff00ff');
+    for(const f of FACES){
+      const pts=f.v.map(s=>[s[0]?b.b[0]:b.a[0], s[1]?b.b[1]:b.a[1], s[2]?b.b[2]:b.a[2]]);
+      const c=[(pts[0][0]+pts[2][0])/2,(pts[0][1]+pts[2][1])/2,(pts[0][2]+pts[2][2])/2];
+      if(dot(f.n,sub(C,c))<=1e-6) continue;
+      const cl=clip(pts.map(toC)); if(cl.length<3) continue;
+      faces.push({s:cl.map(P), d:len(sub(C,c)), l:b.layer, col, k:shadeK(f.n), a:b.alpha||1});
+    }
+  }
+  faces.sort((x,y)=>x.l-y.l || y.d-x.d);
+
+  const drawLines=()=>{
+    ctx.strokeStyle=rgba(hexRgb(pal.floor),0.76,0.55); ctx.lineWidth=1; ctx.beginPath();
+    for(const [a,b] of scene.lines){
+      let A=toC(a), B=toC(b);
+      if(A[2]<NEAR && B[2]<NEAR) continue;
+      if(A[2]<NEAR){ const t=(NEAR-A[2])/(B[2]-A[2]); A=A.map((v,i)=>v+t*(B[i]-v)); }
+      else if(B[2]<NEAR){ const t=(NEAR-B[2])/(A[2]-B[2]); B=B.map((v,i)=>v+t*(A[i]-v)); }
+      const pa=P(A), pb=P(B); ctx.moveTo(pa[0],pa[1]); ctx.lineTo(pb[0],pb[1]);
+    }
+    ctx.stroke();
+  };
+  let linesDone=false;
+  ctx.lineJoin='round';
+  for(const f of faces){
+    if(!linesDone && f.l>0){ drawLines(); linesDone=true; }
+    ctx.beginPath(); ctx.moveTo(f.s[0][0],f.s[0][1]);
+    for(let i=1;i<f.s.length;i++) ctx.lineTo(f.s[i][0],f.s[i][1]);
+    ctx.closePath();
+    ctx.fillStyle=rgba(f.col,f.k,f.a); ctx.fill();
+    if(f.a===1){ ctx.strokeStyle=rgba(f.col,f.k*0.82); ctx.lineWidth=0.7; ctx.stroke(); }
+  }
+  if(!linesDone) drawLines();
+
+  if(showLabels){
+    ctx.font='600 12px system-ui, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    for(const b of scene.boxes){
+      if(!b.label || !b.vis) continue;
+      const p=b.lp||[(b.a[0]+b.b[0])/2, b.b[1]+0.1, (b.a[2]+b.b[2])/2];
+      const c=toC(p); if(c[2]<0.3) continue;
+      const s=P(c); if(s[0]<0||s[0]>w||s[1]<0||s[1]>h) continue;
+      const tw=ctx.measureText(b.label).width+14;
+      ctx.fillStyle='rgba(20,22,26,0.78)';
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(s[0]-tw/2,s[1]-11,tw,22,11) : ctx.rect(s[0]-tw/2,s[1]-11,tw,22); ctx.fill();
+      ctx.fillStyle='#fff'; ctx.fillText(b.label,s[0],s[1]+1);
+    }
+  }
+}
+
+// ---------- UI ----------
+let currentView='iso';
+const cm = v => Math.round(v*100)+' سم';
+
+function refreshUI(){
+  const s = scene;
+  $('styleTag').textContent=`ركنة داير ما يدور • ${STYLES[STYLE].name} • ${W.toFixed(2)}×${L.toFixed(2)} م`;
+  const pal=STYLES[STYLE];
+  $('swatches').innerHTML=['floor','wall','col','sofa','wood','marble','metal'].map(k=>`<span class="w-7 h-7 rounded-md border border-[var(--border)]" style="background:${pal[k]}"></span>`).join('');
+
+  const over = COL_GAP > W;
+  $('colCalc').innerHTML = over
+    ? `<span class="text-amber-500 font-semibold">⚠️ المسافة بين العمودين أكبر من عرض الصالة (${W.toFixed(2)} م)</span>`
+    : `<div>🏛️ <b>حسبة العمودين الخلفيين تلقائياً:</b></div>
+       <div class="text-[var(--muted-foreground)]">عرض كل عمود: <b class="text-[var(--foreground)]">${cm(s.colW)}</b> (يمين ${cm(s.colW)} + شمال ${cm(s.colW)})</div>
+       <div class="text-[var(--muted-foreground)]">إجمالي العمودين: <b class="text-[var(--foreground)]">${cm(s.totalCols)}</b> • الصافي بينهم: <b class="text-[var(--foreground)]">${s.effGap.toFixed(2)} م</b></div>`;
+
+  const tvSize = s.viewDist >= 2.7 ? '٦٥ بوصة' : (s.viewDist >= 2.3 ? '٥٥–٦٥ بوصة' : '٥٠–٥٥ بوصة');
+  const f = [
+    `• الركنة داير ما يدور تحت الشباك (ارتفاع الضهر ٧٨ سم تحت جلسة الشباك ٩٤ سم + ١٤ سم وراها للستارة ✅)`,
+    `• الشاشة قصاد الركنة على الحيطة التانية + التكييف فوقها/جنبها على نفس تأسيس الصرف الموجود ✅`,
+    `• مسافة المشاهدة للشاشة ≈ <b>${s.viewDist.toFixed(2)} م</b> ← مناسبة لشاشة <b>${tvSize}</b>`,
+    `• الممر بين الترابيزة ووحدة الشاشة ≈ <b>${cm(s.walkway)}</b> ${s.walkway<0.60?'⚠️ ضيق':'✅'} • وبين الركنة والترابيزة ≈ <b>${cm(s.sofaToCt)}</b>`,
+    `• خلوص المدخل قدام السفرة ≈ <b>${cm(s.doorClear)}</b> ${s.doorClear<0.65?'⚠️ ضيق':'✅'}`,
+    `• المسافة الفاصلة بين السفرة والركنة ≈ <b>${cm(Math.max(0, s.sofaToDin))}</b> ${s.sofaToDin<0.35?'⚠️ قريبين':'✅'}`,
+    `• 💡 <b>ملاحظة الشمس:</b> بما إن الشاشة على الحيطة اللي بتدخلها الشمس، اعمل ستارة <b>بلاك أوت</b> على الشباك عشان مفيش انعكاس بالنهار`
+  ];
+  $('facts').innerHTML=f.map(t=>`<li>${t}</li>`).join('');
+}
+
+function rebuild(){ scene=build(); refreshUI(); }
+
+function readInputs(formatInputs){
+  const wVal = parseFloat($('inW').value);
+  const lVal = parseFloat($('inL').value);
+  const gVal = parseFloat($('inColGap').value);
+  const sVal = parseFloat($('inSofaL').value);
+  if (!isNaN(wVal) && wVal >= 2.6 && wVal <= 5.5) W = wVal;
+  if (!isNaN(lVal) && lVal >= 4.8 && lVal <= 9) L = lVal;
+  if (!isNaN(gVal) && gVal >= 1.0 && gVal <= 5.5) COL_GAP = gVal;
+  if (!isNaN(sVal) && sVal >= 2.0 && sVal <= 4.0) SOFA_L = sVal;
+  if (formatInputs) {
+    W = Math.min(5.5, Math.max(2.6, isNaN(wVal)?3.3:wVal));
+    L = Math.min(9.0, Math.max(4.8, isNaN(lVal)?6.0:lVal));
+    COL_GAP = Math.min(W, Math.max(1.0, isNaN(gVal)?2.6:gVal));
+    SOFA_L = Math.min(4.0, Math.max(2.0, isNaN(sVal)?2.9:sVal));
+    $('inW').value = W.toFixed(2);
+    $('inL').value = L.toFixed(2);
+    $('inColGap').value = COL_GAP.toFixed(2);
+    $('inSofaL').value = SOFA_L.toFixed(2);
+  }
+  rebuild();
+  if (formatInputs) goView(currentView, true); else render();
+}
+
+function group(attr, cb){
+  document.querySelectorAll(`[data-${attr}]`).forEach(b=>b.onclick=()=>{
+    document.querySelectorAll(`[data-${attr}]`).forEach(x=>x.classList.toggle('on',x===b)); cb(b.dataset[attr]);
+  });
+}
+group('style', v=>{ STYLE=v; rebuild(); render(); });
+group('seats', v=>{ SEATS=parseInt(v,10); rebuild(); render(); });
+group('dindir', v=>{ DIN_DIR=v; rebuild(); render(); });
+group('ctdir', v=>{ CT_DIR=v; rebuild(); render(); });
+group('view', v=>{ currentView=v; goView(v); });
+$('lbl').onchange=e=>{ showLabels=e.target.checked; render(); };
+$('apply').onclick=()=>readInputs(true);
+['inW','inL','inColGap','inSofaL'].forEach(id=>$(id).addEventListener('input', ()=>readInputs(false)));
+
+let drag=null;
+cv.addEventListener('pointerdown',e=>{ drag={x:e.clientX,y:e.clientY}; cv.setPointerCapture(e.pointerId); cancelAnimationFrame(anim); });
+cv.addEventListener('pointermove',e=>{
+  if(!drag) return;
+  st.yaw-=(e.clientX-drag.x)*0.008;
+  st.pitch=Math.min(1.535,Math.max(0.02,st.pitch+(e.clientY-drag.y)*0.006));
+  drag={x:e.clientX,y:e.clientY}; render();
+});
+cv.addEventListener('pointerup',()=>drag=null);
+cv.addEventListener('pointercancel',()=>drag=null);
+cv.addEventListener('wheel',e=>{ e.preventDefault(); st.dist=Math.min(22,Math.max(0.5,st.dist*(1+e.deltaY*0.001))); render(); },{passive:false});
+cv.addEventListener('dblclick',()=>goView(currentView));
+new ResizeObserver(()=>render()).observe(cv);
+new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+
+rebuild(); goView('iso',true);
+
+// ---------- Standalone mobile pinch-to-zoom, zoom buttons & theme toggle ----------
+(function(){
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+    document.documentElement.classList.add('light');
+  }
+  const tBtn = $('themeBtn');
+  if (tBtn) {
+    const syncT = () => { tBtn.textContent = document.documentElement.classList.contains('light') ? '🌙 الوضع الليلي' : '☀️ الوضع النهاري'; };
+    syncT();
+    tBtn.onclick = () => { document.documentElement.classList.toggle('light'); syncT(); render(); };
+  }
+  const zi = $('zIn'), zo = $('zOut'), zr = $('zRst');
+  if (zi) zi.onclick = () => { st.dist = Math.max(0.5, st.dist * 0.82); render(); };
+  if (zo) zo.onclick = () => { st.dist = Math.min(22, st.dist * 1.22); render(); };
+  if (zr) zr.onclick = () => goView(currentView);
+
+  // Two-finger pinch zoom for touch phones
+  const pts = new Map();
+  let lastPinch = null;
+  cv.addEventListener('pointerdown', e => { pts.set(e.pointerId, {x:e.clientX, y:e.clientY}); if (pts.size === 2) { drag = null; const a = [...pts.values()]; lastPinch = Math.hypot(a[0].x-a[1].x, a[0].y-a[1].y); } });
+  cv.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    if (pts.size === 2) {
+      drag = null;
+      const a = [...pts.values()], d = Math.hypot(a[0].x-a[1].x, a[0].y-a[1].y);
+      if (lastPinch && d > 10) { st.dist = Math.min(22, Math.max(0.5, st.dist * (lastPinch / d))); render(); }
+      lastPinch = d;
+    }
+  });
+  const endP = e => { pts.delete(e.pointerId); if (pts.size < 2) lastPinch = null; };
+  cv.addEventListener('pointerup', endP);
+  cv.addEventListener('pointercancel', endP);
+  render();
+})();
+
+</script>
+</body>
+</html>
+

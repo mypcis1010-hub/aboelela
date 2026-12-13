@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تصميمات الشقة 3D والصور الواقعية</title>
+<style>
+  :root {
+    --bg: #14171c; --card: #1d2129; --tile: #14171c; --fg: #f2f4f8;
+    --muted: #9ca3af; --border: #2e3440; --accent: #d4a359; --accent-fg: #14171c;
+  }
+  html.light {
+    --bg: #f3f4f6; --card: #ffffff; --tile: #f9fafb; --fg: #111827;
+    --muted: #4b5563; --border: #d1d5db; --accent: #9a6b32; --accent-fg: #ffffff;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 18px;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--bg); color: var(--fg); line-height: 1.5;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 18px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+  }
+  .hdr { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 22px; }
+  h2 { margin: 0 0 12px; font-size: 17px; }
+  .sub { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+  .tbtn {
+    border: 1px solid var(--border); background: var(--tile); color: var(--fg);
+    border-radius: 10px; padding: 7px 12px; font-size: 13px; cursor: pointer; font-family: inherit;
+  }
+  .tbtn:hover { border-color: var(--accent); }
+  .grid3 { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .tile {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 15px 16px; border-radius: 13px; text-decoration: none;
+    background: var(--tile); border: 1px solid var(--border); color: var(--fg);
+    transition: border-color .15s, transform .15s;
+  }
+  .tile:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .tile.primary { border-color: var(--accent); }
+  .title { font-size: 15px; font-weight: 600; }
+  .desc { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .arrow { font-size: 20px; color: var(--accent); flex-shrink: 0; }
+  .ar-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .ar-pill {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 11px 14px; border-radius: 11px; text-decoration: none;
+    background: var(--tile); border: 1px solid var(--border); color: var(--fg); font-size: 13px;
+  }
+  .ar-pill:hover { border-color: var(--accent); }
+  .gal-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .photo {
+    background: var(--tile); border: 1px solid var(--border); border-radius: 12px;
+    overflow: hidden; cursor: pointer; transition: transform .15s, border-color .15s;
+  }
+  .photo:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .photo img { width: 100%; height: 190px; object-fit: cover; display: block; }
+  .photo .cap { padding: 9px 11px; font-size: 12px; color: var(--muted); }
+  .photo .cap b { color: var(--fg); display: block; margin-bottom: 2px; font-size: 13px; }
+  #lb {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.88); display: none;
+    align-items: center; justify-content: center; flex-direction: column; gap: 10px; padding: 18px; z-index: 99;
+  }
+  #lb.open { display: flex; }
+  #lb img { max-width: 96vw; max-height: 82vh; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+  #lbCap { color: #fff; font-size: 14px; text-align: center; }
+  #lbClose {
+    position: fixed; top: 16px; left: 16px; background: rgba(255,255,255,0.16); color: #fff;
+    border: 1px solid rgba(255,255,255,0.3); border-radius: 10px; padding: 6px 14px; font-size: 14px; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="card">
+    <div class="hdr">
+      <div>
+        <h1>🏠 تصميمات الشقة 3D والصور الواقعية</h1>
+        <p class="sub">اختار أي أوضة عشان تلف جواها 3D وتعدّل المقاسات والستايل (شغال على آيفون وأندرويد وكمبيوتر)</p>
+      </div>
+      <button id="themeBtn" class="tbtn">☀️ الوضع النهاري</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🧊 النماذج ثلاثية الأبعاد التفاعلية (3D)</h2>
+    <div class="grid3">
+      <a class="tile primary" href="apartment_3d.html">
+        <div>
+          <div class="title">🏠 الشقة كاملة (19.38 × 5.10 م)</div>
+          <div class="desc">كل الغرف + الاستقبال + المطبخ + الحمام والمنور + السلم</div>
+        </div>
+        <span class="arrow">←</span>
+      </a>
+      <a class="tile" href="bedroom_3d.html">
+        <div>
+          <div class="title">🛏️ أوضة النوم (2.60 × 5.80 م)</div>
+          <div class="desc">دولاب بين العمودين + سرير + شاشة + ركن التسريحة والشباك</div>
+        </div>
+        <span class="arrow">←</span>
+      </a>
+      <a class="tile" href="living_3d.html">
+        <div>
+          <div class="title">🛋️ الصالة والاستقبال</div>
+          <div class="desc">ركنة داير ما يدور تحت الشباك + شاشة وتكييف + سفرة قدام الباب</div>
+        </div>
+        <span class="arrow">←</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📱 عرض مباشر على الآيفون (Apple 3D / AR)</h2>
+    <p class="sub" style="margin:0 0 12px">على الآيفون (Safari) اضغط على أي نموذج لفتحه في عارض Apple 3D والواقع المعزز مباشرة:</p>
+    <div class="ar-grid">
+      <a class="ar-pill" rel="ar" href="apartment_warm_3d.usdz"><span>🏠 الشقة كاملة (عصري دافئ)</span><span class="arrow">←</span></a>
+      <a class="ar-pill" rel="ar" href="apartment_neoclassic_3d.usdz"><span>🏠 الشقة كاملة (نيو كلاسيك)</span><span class="arrow">←</span></a>
+      <a class="ar-pill" rel="ar" href="bedroom_warm_3d.usdz"><span>🛏️ أوضة النوم (عصري دافئ)</span><span class="arrow">←</span></a>
+      <a class="ar-pill" rel="ar" href="bedroom_neoclassic_3d.usdz"><span>🛏️ أوضة النوم (نيو كلاسيك)</span><span class="arrow">←</span></a>
+      <a class="ar-pill" rel="ar" href="living_warm_3d.usdz"><span>🛋️ الصالة (عصري دافئ)</span><span class="arrow">←</span></a>
+      <a class="ar-pill" rel="ar" href="living_neoclassic_3d.usdz"><span>🛋️ الصالة (نيو كلاسيك)</span><span class="arrow">←</span></a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🖼️ الصور الواقعية — الصالة والاستقبال</h2>
+    <div class="gal-grid">
+      <div class="photo" data-src="living_warm_usofa.jpg" data-cap="الصالة — الركنة داير ما يدور تحت الشباك + الشاشة والتكييف (عصري دافئ)">
+        <img src="living_warm_usofa.jpg" alt="الصالة ركنة تحت الشباك" loading="lazy">
+        <div class="cap"><b>الركنة تحت الشباك + الشاشة</b>عصري دافئ • الترابيزة بالطول</div>
+      </div>
+      <div class="photo" data-src="living_warm_dining.jpg" data-cap="الصالة — السفرة بالطول قدام الباب + البوفيه والمراية (عصري دافئ)">
+        <img src="living_warm_dining.jpg" alt="السفرة عصري دافئ" loading="lazy">
+        <div class="cap"><b>السفرة قدام الباب</b>عصري دافئ • 6 كراسي</div>
+      </div>
+      <div class="photo" data-src="living_neo_sofa.jpg" data-cap="الصالة — منطقة الركنة والشاشة (نيو كلاسيك)">
+        <img src="living_neo_sofa.jpg" alt="الصالة نيو كلاسيك" loading="lazy">
+        <div class="cap"><b>الركنة والشاشة</b>نيو كلاسيك • أوف وايت ودهبي</div>
+      </div>
+      <div class="photo" data-src="living_neo_dining.jpg" data-cap="الصالة — منطقة السفرة قدام الباب (نيو كلاسيك)">
+        <img src="living_neo_dining.jpg" alt="السفرة نيو كلاسيك" loading="lazy">
+        <div class="cap"><b>السفرة قدام الباب</b>نيو كلاسيك • رخام ونجفة كريستال</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🖼️ الصور الواقعية — أوضة النوم</h2>
+    <div class="gal-grid">
+      <div class="photo" data-src="bed_warm_window.jpg" data-cap="أوضة النوم — ناحية الشباك والسرير والشاشة (عصري دافئ)">
+        <img src="bed_warm_window.jpg" alt="أوضة النوم شباك عصري" loading="lazy">
+        <div class="cap"><b>ناحية الشباك والتسريحة</b>عصري دافئ • بيج وخشب جوز</div>
+      </div>
+      <div class="photo" data-src="bed_warm_wardrobe.jpg" data-cap="أوضة النوم — ناحية الدولاب بين العمودين (عصري دافئ)">
+        <img src="bed_warm_wardrobe.jpg" alt="أوضة النوم دولاب عصري" loading="lazy">
+        <div class="cap"><b>ناحية الدولاب بين العمودين</b>عصري دافئ</div>
+      </div>
+      <div class="photo" data-src="bed_neo_window.jpg" data-cap="أوضة النوم — ناحية الشباك والسرير والشاشة (نيو كلاسيك)">
+        <img src="bed_neo_window.jpg" alt="أوضة النوم شباك نيو كلاسيك" loading="lazy">
+        <div class="cap"><b>ناحية الشباك والتسريحة</b>نيو كلاسيك • بانوهات ودهبي</div>
+      </div>
+      <div class="photo" data-src="bed_neo_wardrobe.jpg" data-cap="أوضة النوم — ناحية الدولاب بين العمودين (نيو كلاسيك)">
+        <img src="bed_neo_wardrobe.jpg" alt="أوضة النوم دولاب نيو كلاسيك" loading="lazy">
+        <div class="cap"><b>ناحية الدولاب بين العمودين</b>نيو كلاسيك</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div id="lb">
+  <button id="lbClose">✕ إغلاق</button>
+  <img id="lbImg" src="" alt="">
+  <div id="lbCap"></div>
+</div>
+
+<script>
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+    document.documentElement.classList.add('light');
+  }
+  const tBtn = document.getElementById('themeBtn');
+  const syncT = () => { tBtn.textContent = document.documentElement.classList.contains('light') ? '🌙 الوضع الليلي' : '☀️ الوضع النهاري'; };
+  syncT();
+  tBtn.onclick = () => { document.documentElement.classList.toggle('light'); syncT(); };
+
+  const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
+  document.querySelectorAll('.photo').forEach(p => {
+    p.onclick = () => { lbImg.src = p.dataset.src; lbCap.textContent = p.dataset.cap; lb.classList.add('open'); };
+  });
+  const closeLb = () => lb.classList.remove('open');
+  document.getElementById('lbClose').onclick = closeLb;
+  lb.onclick = e => { if (e.target === lb) closeLb(); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+</script>
+</body>
+</html>

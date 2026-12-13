@@ -1,0 +1,760 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تصميم 3D - أوضة النوم 2.60 × 5.80</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root {
+    --background: #14171c; --card: #1d2129; --foreground: #f2f4f8;
+    --muted-foreground: #9ca3af; --border: #2e3440;
+    --primary: #d4a359; --primary-foreground: #14171c;
+  }
+  html.light {
+    --background: #f3f4f6; --card: #ffffff; --foreground: #111827;
+    --muted-foreground: #4b5563; --border: #d1d5db;
+    --primary: #9a6b32; --primary-foreground: #ffffff;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--background); color: var(--foreground); line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  ul { margin: 0; padding: 0; list-style: none; }
+  h1 { margin: 0; }
+  p { margin: 0; }
+  button { font-family: inherit; cursor: pointer; }
+  input[type=checkbox] { accent-color: var(--primary); width: 16px; height: 16px; }
+
+  .p-2 { padding: 8px; } .p-2\.5 { padding: 10px; } .p-4 { padding: 16px; }
+  .px-3 { padding-inline: 12px; } .py-1 { padding-block: 4px; }
+  .mt-1 { margin-top: 4px; } .mt-2 { margin-top: 8px; } .mb-1 { margin-bottom: 4px; } .mb-2 { margin-bottom: 8px; }
+  .mx-auto { margin-inline: auto; } .max-w-6xl { max-width: 1152px; }
+  .w-full { width: 100%; } .w-7 { width: 28px; } .h-7 { height: 28px; }
+  .relative { position: relative; } .absolute { position: absolute; }
+  .top-4 { top: 16px; } .right-4 { right: 16px; }
+  .flex { display: flex; } .items-center { align-items: center; }
+  .grid { display: grid; }
+  .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gap-1 { gap: 4px; } .gap-2 { gap: 8px; } .gap-4 { gap: 16px; }
+  .space-y-1 > * + * { margin-top: 4px; } .space-y-4 > * + * { margin-top: 16px; }
+  .rounded-md { border-radius: 6px; } .rounded-lg { border-radius: 10px; }
+  .rounded-xl { border-radius: 14px; } .rounded-full { border-radius: 9999px; }
+  .border { border: 1px solid var(--border); }
+  .shadow-sm { box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+  .font-semibold { font-weight: 600; } .text-right { text-align: right; }
+  .text-xs { font-size: 12px; } .text-sm { font-size: 14px; } .text-xl { font-size: 20px; }
+  .leading-5 { line-height: 1.55; } .cursor-pointer { cursor: pointer; }
+  .text-amber-500 { color: #f59e0b; }
+  [class*="bg-[var(--background)]"] { background: var(--background); }
+  [class*="bg-[var(--card)]"] { background: var(--card); }
+  [class*="text-[var(--foreground)]"] { color: var(--foreground); }
+  [class*="text-[var(--muted-foreground)]"] { color: var(--muted-foreground); }
+  [class*="border-[var(--border)]"] { border-color: var(--border); }
+
+  #cv { touch-action: none; cursor: grab; display: block; width: 100%; height: 390px !important; }
+  #cv:active { cursor: grabbing; }
+  @media (min-width: 960px) {
+    [class*="lg:grid-cols-"] { grid-template-columns: 1fr 340px; }
+    #cv { height: 630px !important; }
+  }
+  .btn { border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 13px; transition: all .15s; background: var(--background); color: var(--foreground); }
+  .btn:hover { border-color: var(--primary); }
+  .btn.on { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); font-weight: 600; }
+  .inp { width: 100%; margin-top: 4px; padding: 6px 8px; border-radius: 7px; border: 1px solid var(--border); background: var(--background); color: var(--foreground); font-size: 13px; }
+  .hdr-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .zoom-bar { position: absolute; bottom: 16px; left: 16px; display: flex; gap: 6px; }
+  .zbtn { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); font-size: 16px; font-weight: 700; display: grid; place-items: center; opacity: 0.92; }
+  .zbtn:hover { border-color: var(--primary); }
+</style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4">
+<div class="max-w-6xl mx-auto space-y-4">
+
+  <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm">
+    <div class="hdr-row"><h1 class="text-xl font-semibold">🛏️ أوضة النوم — تصميم 3D بالمقاسات الحقيقية</h1><div style="display:flex;gap:8px;align-items:center"><a href="index.html" class="btn" style="text-decoration:none">🏠 الرئيسية</a><button id="themeBtn" class="btn">☀️ الوضع النهاري</button></div></div>
+    <p class="text-sm text-[var(--muted-foreground)] mt-1">اسحب بالماوس عشان تلف • العجلة للتقريب والتبعيد • دبل كليك يرجّع المنظر</p>
+  </div>
+
+  <div class="grid gap-4 lg:grid-cols-[1fr_330px]">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-2 shadow-sm relative">
+      <canvas id="cv" class="w-full rounded-lg" style="height:640px"></canvas>
+      <div id="styleTag" class="absolute top-4 right-4 text-xs px-3 py-1 rounded-full bg-[var(--card)] border border-[var(--border)]"></div>
+      <div class="zoom-bar"><button id="zIn" class="zbtn" title="تقريب">+</button><button id="zOut" class="zbtn" title="تبعيد">−</button><button id="zRst" class="zbtn" title="إعادة المنظر">↺</button></div>
+    </div>
+
+    <aside class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm space-y-4 text-sm">
+      <div>
+        <div class="font-semibold mb-2">🧩 التوزيع</div>
+        <div class="grid grid-cols-1 gap-2">
+          <button class="btn on text-right" data-layout="A">أ — اللي طلبته: السرير على الحيطة الطويلة</button>
+          <button class="btn text-right" data-layout="B">ب — بديل: السرير بالطول + بارتشن للشاشة ⭐</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="font-semibold mb-2">📐 المقاسات والأعمدة والتسريحة (متر)</div>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="text-xs text-[var(--muted-foreground)]">عرض الحيطة كلها
+            <input id="inW" type="number" step="0.05" min="2.2" max="5" value="2.60" class="inp">
+          </label>
+          <label class="text-xs text-[var(--muted-foreground)]">طول الأوضة الكلي
+            <input id="inL" type="number" step="0.05" min="4.5" max="8" value="5.80" class="inp">
+          </label>
+          <label class="text-xs text-[var(--muted-foreground)]">المسافة بين العمودين
+            <input id="inColGap" type="number" step="0.05" min="0.8" max="5" value="2.00" class="inp">
+          </label>
+          <label class="text-xs text-[var(--muted-foreground)]">عرض التسريحة
+            <input id="inVanW" type="number" step="0.05" min="0.5" max="1.8" value="0.90" class="inp">
+          </label>
+        </div>
+
+        <div id="colCalc" class="mt-2 p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs leading-5"></div>
+
+        <div class="mt-2">
+          <div class="text-xs text-[var(--muted-foreground)] mb-1">مكان التسريحة في ركن الشباك</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button class="btn on" data-vanpos="side">على الجنب (زي الأول)</button>
+            <button class="btn" data-vanpos="under">تحت الشباك</button>
+          </div>
+        </div>
+
+        <button id="apply" class="btn w-full mt-2">تطبيق المقاسات</button>
+      </div>
+
+      <div>
+        <div class="font-semibold mb-2">🚪 مكان الباب (على حيطة الشاشة)</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button class="btn on" data-door="back">ناحية الدولاب</button>
+          <button class="btn" data-door="win">ناحية الشباك</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="font-semibold mb-2">🎨 الستايل</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button class="btn on" data-style="warm">عصري دافئ</button>
+          <button class="btn" data-style="neo">نيو كلاسيك</button>
+        </div>
+        <div id="swatches" class="flex gap-1 mt-2"></div>
+      </div>
+
+      <div>
+        <div class="font-semibold mb-2">📷 المناظر</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button class="btn on" data-view="iso">منظور عام</button>
+          <button class="btn" data-view="top">مسقط أفقي</button>
+          <button class="btn" data-view="door">من الباب</button>
+          <button class="btn" data-view="bed">من السرير للشاشة</button>
+          <button class="btn" data-view="toWin">ناحية الشباك</button>
+          <button class="btn" data-view="toWard">ناحية الدولاب</button>
+        </div>
+        <label class="flex items-center gap-2 mt-2 cursor-pointer">
+          <input type="checkbox" id="lbl" checked> إظهار أسماء القطع
+        </label>
+      </div>
+
+      <div>
+        <div class="font-semibold mb-2">📋 فحص المقاسات</div>
+        <ul id="facts" class="space-y-1 text-xs text-[var(--muted-foreground)] leading-5"></ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+const H = 2.8, BD = 1.1, NEAR = 0.05;
+let STYLE = 'warm', LAYOUT = 'A', DOOR = 'back', VAN_POS = 'side';
+let W = 2.6, L = 5.8, COL_GAP = 2.0, VAN_W = 0.9, showLabels = true, scene;
+
+const STYLES = {
+  warm: { name:'عصري دافئ', floor:'#b88a62', floor2:'#b88a62', wall:'#e8dfd2', col:'#cfc3b4', door:'#7d5a3e', glass:'#b9dcef', frame:'#3b3b3b',
+    ward:'#d9cab6', ward2:'#cbb9a2', mirror:'#c9d3d8', metal:'#b48a4e', fabric:'#c2ad94', panel:'#6b4c35', slat:'#5a3e2b', wood:'#7a5234',
+    bedding:'#f5f0e8', bedding2:'#e7dccb', accent:'#8f6a4a', rug:'#ddd0bd', tv:'#121212', curtain:'#efe5d6', plant:'#5d8a52', molding:'#e0d6c8' },
+  neo: { name:'نيو كلاسيك', floor:'#dcd8d1', floor2:'#dcd8d1', wall:'#f4f2ee', col:'#dedad3', door:'#f3f0ea', glass:'#b9dcef', frame:'#e9e9e9',
+    ward:'#faf8f4', ward2:'#eeeae2', mirror:'#d4dde2', metal:'#c8a24a', fabric:'#b7bec6', panel:'#ebe7df', slat:'#e2ddd3', wood:'#f7f5f0',
+    bedding:'#ffffff', bedding2:'#eef1f4', accent:'#7f8c99', rug:'#a9b1ba', tv:'#121212', curtain:'#dfe4e9', plant:'#5d8a52', molding:'#e3dfd7' }
+};
+
+// ---------- helpers ----------
+function frame(add, a0, a1, y0, y1, pos, axis, o={}){
+  if (a1 - a0 < 0.14 || y1 - y0 < 0.14) return;
+  const t=0.03, d=0.015;
+  if (axis==='z' || axis==='z-'){
+    const z0 = axis==='z-' ? pos-d : pos, z1 = axis==='z-' ? pos : pos+d;
+    add(a0,a1,y0,y0+t,z0,z1,'molding',o); add(a0,a1,y1-t,y1,z0,z1,'molding',o);
+    add(a0,a0+t,y0,y1,z0,z1,'molding',o); add(a1-t,a1,y0,y1,z0,z1,'molding',o);
+  } else {
+    const x0 = axis==='x-' ? pos-d : pos, x1 = axis==='x-' ? pos : pos+d;
+    add(x0,x1,y0,y0+t,a0,a1,'molding',o); add(x0,x1,y1-t,y1,a0,a1,'molding',o);
+    add(x0,x1,y0,y1,a0,a0+t,'molding',o); add(x0,x1,y0,y1,a1-t,a1,'molding',o);
+  }
+}
+
+function wardrobeZ(add, x0, x1, zb, d, h, np, label, filler){
+  add(x0,x1,0,h,zb,zb+d-0.02,'ward2',{label, lp:[(x0+x1)/2,h-0.3,zb+d+0.05]});
+  if (filler) add(x0,x1,h,H,zb,zb+d-0.1,'wall');
+  const pw=(x1-x0)/np;
+  for(let i=0;i<np;i++){
+    const off=i%2?0:0.03, a0=x0+i*pw+0.004, a1=x0+(i+1)*pw-0.004, zf=zb+d-0.02+off;
+    const isMirror = (np>=3 && i===1) || (np===2 && i===1);
+    add(a0,a1,0.04,h-0.04,zf,zf+0.02,isMirror?'mirror':'ward');
+    const hx = i===0 ? a1-0.05 : a0+0.03;
+    add(hx,hx+0.02,0.7,1.6,zf+0.02,zf+0.045,'metal');
+    if (STYLE==='neo' && !isMirror && (a1-a0)>0.32){
+      frame(add,a0+0.08,a1-0.08,0.25,1.15,zf+0.02,'z');
+      frame(add,a0+0.08,a1-0.08,1.35,h-0.25,zf+0.02,'z');
+    }
+  }
+}
+
+function wardrobeX(add, z0, z1, d, h, label){
+  add(0,d-0.02,0,h,z0,z1,'ward2',{label, lp:[d+0.05,h-0.3,(z0+z1)/2]});
+  add(0,d-0.1,h,H,z0,z1,'wall');
+  const np=2, pw=(z1-z0)/np;
+  for(let i=0;i<np;i++){
+    const off=i%2?0:0.03, a0=z0+i*pw+0.004, a1=z0+(i+1)*pw-0.004, xf=d-0.02+off;
+    add(xf,xf+0.02,0.04,h-0.04,a0,a1,'ward');
+    const hz = i===0 ? a1-0.05 : a0+0.03;
+    add(xf+0.02,xf+0.045,0.7,1.6,hz,hz+0.02,'metal');
+    if (STYLE==='neo' && (a1-a0)>0.32){
+      frame(add,a0+0.08,a1-0.08,0.25,1.15,xf+0.02,'x');
+      frame(add,a0+0.08,a1-0.08,1.35,h-0.25,xf+0.02,'x');
+    }
+  }
+}
+
+// ---------- scene ----------
+function build(){
+  const T = 0.12, boxes = [], lines = [], meta = {};
+  const add = (x0,x1,y0,y1,z0,z1,role,o={}) => { const b = Object.assign({a:[x0,y0,z0], b:[x1,y1,z1], role, layer:3}, o); boxes.push(b); return b; };
+
+  // Window bay (restored from v1: L-shaped alcove at the window end)
+  const Lm = +(L - BD).toFixed(3); // main room length before the window corner pier
+  const BW = Math.min(2.4, Math.max(1.5, W - 0.6));
+  const bx0 = +(W - BW).toFixed(3); // pier width on the bed-wall side
+  meta.Lm = Lm; meta.BW = BW; meta.bx0 = bx0;
+
+  // Back concrete columns (auto-calculated from W and COL_GAP)
+  const effGap = Math.min(W, Math.max(0.6, COL_GAP));
+  const totalCols = Math.max(0, +(W - effGap).toFixed(4));
+  const colW = totalCols / 2;
+  const colD = colW > 0.01 ? Math.max(0.30, Math.min(0.60, colW + 0.05)) : 0;
+  meta.effGap = effGap; meta.totalCols = totalCols; meta.colW = colW; meta.colD = colD;
+
+  const WALL = {
+    B:  {n:[0,0,1],  p:[0,0,0]},
+    Lw: {n:[1,0,0],  p:[0,0,0]},
+    R:  {n:[-1,0,0], p:[W,0,0]},
+    F:  {n:[0,0,-1], p:[0,0,Lm]},
+    S:  {n:[1,0,0],  p:[bx0,0,0]},
+    E:  {n:[0,0,-1], p:[0,0,L]}
+  };
+  const wl = (x0,x1,y0,y1,z0,z1,w,role='wall',o={}) => add(x0,x1,y0,y1,z0,z1,role,Object.assign({layer:2},WALL[w],o));
+  const on = w => WALL[w];
+
+  // Floors (main room + window bay alcove)
+  add(0,W,-0.06,0,0,Lm,'floor',{layer:0});
+  add(bx0,W,-0.06,0,Lm,L,'floor2',{layer:0});
+  if (STYLE==='warm') {
+    for(let z=0.2; z<L; z+=0.2){ const xa = z>Lm ? bx0 : 0; lines.push([[xa,0.002,z],[W,0.002,z]]); }
+  } else {
+    for(let z=0.6; z<L; z+=0.6){ const xa = z>Lm ? bx0 : 0; lines.push([[xa,0.002,z],[W,0.002,z]]); }
+    for(let x=0.6; x<W; x+=0.6){ const zb = x>=bx0 ? L : Lm; lines.push([[x,0.002,0],[x,0.002,zb]]); }
+  }
+
+  // Walls
+  wl(-T,W+T,0,H,-T,0,'B');
+  wl(-T,0,0,H,0,Lm+T,'Lw');
+
+  const dw=0.85, dh=2.1;
+  const dz0 = DOOR==='back' ? Math.max(0.7, colD+0.12) : Lm - 0.90;
+  const dz1 = dz0+dw;
+  meta.dz0=dz0; meta.dz1=dz1;
+  wl(W,W+T,0,H,0,dz0,'R'); wl(W,W+T,0,H,dz1,L+T,'R'); wl(W,W+T,dh,H,dz0,dz1,'R');
+  wl(W+0.02,W+0.07,0,dh,dz0+0.02,dz1-0.02,'R','door',{label:'الباب', lp:[W-0.05,2.25,(dz0+dz1)/2]});
+  const hgz = DOOR==='back' ? dz1-0.15 : dz0+0.05;
+  wl(W-0.01,W+0.02,0.95,1.05,hgz,hgz+0.1,'R','metal');
+  { // Door swing arc on floor
+    const hz = DOOR==='back' ? dz0 : dz1, dir = DOOR==='back' ? 1 : -1; let prev=null;
+    for(let i=0;i<=14;i++){ const a=i/14*Math.PI/2, pt=[W-dw*Math.sin(a),0.003,hz+dir*dw*Math.cos(a)]; if(prev) lines.push([prev,pt]); prev=pt; }
+    lines.push([[W,0.003,hz],[W-dw,0.003,hz]]);
+  }
+
+  // Window bay pier & window wall (exact v1 geometry)
+  wl(-T,bx0,0,H,Lm,Lm+T,'F');
+  wl(bx0-T,bx0,0,H,Lm+T,L+T,'S');
+  const wx0 = bx0 + 0.25, wx1 = W - 0.25, sill = 0.9, top = 2.4;
+  wl(bx0-T,wx0,0,H,L,L+T,'E'); wl(wx1,W+T,0,H,L,L+T,'E');
+  wl(wx0,wx1,0,sill,L,L+T,'E'); wl(wx0,wx1,top,H,L,L+T,'E');
+  wl(wx0,wx1,sill,top,L+0.05,L+0.07,'E','glass',{alpha:0.45});
+  wl((wx0+wx1)/2-0.03,(wx0+wx1)/2+0.03,sill,top,L+0.03,L+0.09,'E','frame');
+
+  // Curtains in window bay
+  add(bx0+0.02,W-0.02,2.66,2.7,L-0.15,L-0.04,'metal',on('E'));
+  add(bx0+0.04,bx0+0.36,0.03,2.66,L-0.13,L-0.06,'curtain',on('E'));
+  add(W-0.36,W-0.04,0.03,2.66,L-0.13,L-0.06,'curtain',on('E'));
+
+  // Two concrete columns at back corners (left & right of the wardrobe wall)
+  if (colW > 0.01) {
+    const colLbl = 'عمود ' + Math.round(colW*100) + ' سم';
+    add(0, colW, 0, H, 0, colD, 'col', {label: colLbl, lp: [colW/2, 2.45, colD+0.06]});
+    add(W - colW, W, 0, H, 0, colD, 'col', {label: colLbl, lp: [W - colW/2, 2.45, colD+0.06]});
+  }
+
+  // ---------- Window corner: Vanity + Reading chair (v1 style, custom vanity width) ----------
+  let vanOverlap = null;
+  if (VAN_POS === 'side') {
+    const vz1 = L - 0.16;
+    const vz0 = vz1 - VAN_W;
+    const vc = (vz0 + vz1) / 2;
+    meta.vz0 = vz0; meta.vz1 = vz1;
+    add(W-0.45,W,0.5,0.78,vz0,vz1,'wood',{label:'تسريحة ' + VAN_W.toFixed(2) + ' م', lp:[W-0.25,0.92,vc]});
+    add(W-0.45,W-0.44,0.52,0.76,vz0+0.02,vz1-0.02,'metal');
+    const mw = Math.min(Math.max(0.42, VAN_W - 0.16), 1.15);
+    add(W-0.025,W,0.97,1.78,vc-mw/2-0.03,vc+mw/2+0.03,'metal',on('R'));
+    add(W-0.035,W-0.025,1.0,1.75,vc-mw/2,vc+mw/2,'mirror',on('R'));
+    add(W-0.82,W-0.48,0,0.45,vc-0.18,vc+0.18,'fabric');
+    // Reading chair on the opposite side of the window bay (x = bx0), just like v1
+    if (BW >= 1.65) {
+      const cx0 = bx0 + 0.10, cx1 = bx0 + Math.min(0.72, BW - 1.15);
+      const cz0 = Lm + 0.18, cz1 = cz0 + 0.64;
+      add(cx0,cx1,0.12,0.42,cz0,cz1,'fabric',{label:'ركن قراءة', lp:[(cx0+cx1)/2,1.0,(cz0+cz1)/2]});
+      add(cx0,cx0+0.15,0.42,0.9,cz0,cz1,'fabric');
+      add(cx0,cx1,0.42,0.58,cz0,cz0+0.1,'fabric');
+      add(cx0,cx1,0.42,0.58,cz1-0.1,cz1,'fabric');
+      add(cx0+0.18,Math.min(cx1-0.06,cx0+0.42),0.42,0.6,cz0+0.18,cz1-0.18,'accent');
+    }
+    if (DOOR === 'win' && vz0 < dz1 + 0.04) {
+      vanOverlap = `التسريحة (${VAN_W.toFixed(2)} م) داخلة على الباب — صغّر عرضها لأقل من ${Math.max(0.5, vz1 - dz1 - 0.05).toFixed(2)} م أو اختار "تحت الشباك"`;
+    }
+  } else {
+    const bcx = (bx0 + W) / 2;
+    const vwDraw = Math.min(VAN_W, BW - 0.08);
+    const vx0 = bcx - vwDraw / 2, vx1 = bcx + vwDraw / 2;
+    add(vx0,vx1,0.5,0.78,L-0.60,L-0.16,'wood',{label:'تسريحة ' + VAN_W.toFixed(2) + ' م', lp:[bcx,0.94,L-0.38]});
+    add(vx0+0.02,vx1-0.02,0.52,0.76,L-0.60,L-0.59,'metal');
+    const mw = Math.min(Math.max(0.42, vwDraw * 0.55), 0.78);
+    add(bcx-0.08,bcx+0.08,0.78,0.83,L-0.28,L-0.20,'metal');
+    add(bcx-mw/2-0.03,bcx+mw/2+0.03,0.83,1.48,L-0.25,L-0.22,'metal');
+    add(bcx-mw/2,bcx+mw/2,0.86,1.45,L-0.26,L-0.25,'mirror');
+    add(bcx-0.18,bcx+0.18,0,0.45,L-0.98,L-0.64,'fabric');
+    if (VAN_W > BW - 0.06) {
+      vanOverlap = `عرض التسريحة (${VAN_W.toFixed(2)} م) أكبر من عرض ركن الشباك (${BW.toFixed(2)} م)`;
+    }
+  }
+
+  // ---------- Main room furniture ----------
+  if (LAYOUT === 'A') {
+    // Wardrobe strictly between the two concrete columns
+    const np = effGap >= 1.8 ? 3 : 2;
+    wardrobeZ(add, colW, W - colW, 0, 0.6, 2.6, np, 'دولاب سحاب ' + effGap.toFixed(2) + ' م', true);
+
+    const hb=0.04, bl=1.95, bw=1.6, ns=0.42;
+    const zStart = DOOR==='back' ? Math.max(1.65, dz1+0.12) : 1.32;
+    const maxZc = Lm - bw/2 - ns - 0.12;
+    const zc = Math.min(zStart + ns + 0.05 + bw/2, maxZc);
+    meta.zc = zc;
+
+    // Headboard & wall paneling
+    add(0,hb,0,1.2,zc-1.27,zc+1.27,'fabric',Object.assign({label:'خلفية سرير رفيعة', lp:[0.1,1.3,zc]},on('Lw')));
+    if (STYLE==='warm'){
+      for(let z=zc-1.27+0.02; z<zc+1.27-0.03; z+=0.07) add(0,0.03,1.2,2.65,z,z+0.035,'slat',on('Lw'));
+      add(0,0.015,1.2,2.65,zc-1.27,zc+1.27,'panel',on('Lw'));
+    } else { frame(add,zc-1.2,zc-0.05,1.4,2.5,0,'x',on('Lw')); frame(add,zc+0.05,zc+1.2,1.4,2.5,0,'x',on('Lw')); }
+
+    const bx1 = hb + bl; meta.bx1 = bx1;
+    add(hb,bx1,0.1,0.32,zc-bw/2-0.02,zc+bw/2+0.02, STYLE==='warm'?'wood':'fabric');
+    add(hb+0.1,bx1-0.15,0,0.1,zc-bw/2+0.15,zc+bw/2-0.15,'tv');
+    add(hb+0.02,bx1-0.02,0.32,0.56,zc-bw/2,zc+bw/2,'bedding',{label:'سرير ١٦٠×١٩٥', lp:[1.1,0.8,zc]});
+    add(bx1-0.55,bx1+0.01,0.56,0.6,zc-bw/2-0.03,zc+bw/2+0.03,'accent');
+    add(hb+0.04,hb+0.34,0.56,0.76,zc-bw/2+0.08,zc-0.04,'bedding2');
+    add(hb+0.04,hb+0.34,0.56,0.76,zc+0.04,zc+bw/2-0.08,'bedding2');
+    add(hb+0.32,hb+0.44,0.56,0.72,zc-0.3,zc+0.3,'accent');
+    for (const s of [-1,1]){
+      const za = s<0 ? zc-bw/2-0.05-ns : zc+bw/2+0.05, zb=za+ns, zm=(za+zb)/2;
+      add(hb,hb+0.4,0.18,0.55,za,zb,'wood',s<0?{label:'كومودينو معلّق', lp:[0.25,0.68,zm]}:{});
+      add(hb,hb+0.4,0.36,0.375,za+0.02,zb-0.02,'metal');
+      add(hb+0.14,hb+0.26,1.15,1.42,zm-0.06,zm+0.06,'metal');
+      add(hb+0.195,hb+0.205,1.42,H,zm-0.005,zm+0.005,'tv');
+    }
+
+    // TV wall (slim when W < 3.0, adds floating console when W >= 3.0)
+    const tv0 = Math.max(DOOR==='back' ? dz1+0.08 : 0.75, zc-1.0);
+    const tv1 = Math.min(DOOR==='win' ? dz0-0.08 : Lm-0.05, zc+1.0);
+    add(W-0.03,W,0,2.6,tv0,tv1,'panel',Object.assign({label:'بانوه الشاشة', lp:[W-0.08,2.35,zc]},on('R')));
+    if (STYLE==='warm'){
+      for(let z=tv0+0.02; z<zc-0.64; z+=0.07) add(W-0.05,W-0.03,0,2.6,z,z+0.035,'slat',on('R'));
+      for(let z=zc+0.64; z<tv1-0.03; z+=0.07) add(W-0.05,W-0.03,0,2.6,z,z+0.035,'slat',on('R'));
+    } else {
+      frame(add,tv0+0.05,zc-0.68,0.3,2.3,W-0.03,'x-',on('R'));
+      frame(add,zc+0.68,tv1-0.05,0.3,2.3,W-0.03,'x-',on('R'));
+    }
+    add(W-0.07,W-0.03,1.05,1.75,zc-0.62,zc+0.62,'tv',{label:'شاشة ٥٥', lp:[W-0.1,1.9,zc]});
+    let consoleDepth = 0.07;
+    if (W >= 3.0) {
+      add(W-0.38,W-0.03,0.3,0.55,zc-0.8,zc+0.8,'wood',{label:'كونسول معلّق', lp:[W-0.22,0.66,zc-0.5]});
+      consoleDepth = 0.38;
+    } else {
+      add(W-0.18,W-0.03,1.9,1.93,zc-0.5,zc+0.5,'wood');
+    }
+    add(hb+1.0,W-0.1,0,0.012,zc-1.0,zc+1.0,'rug',{layer:1});
+
+    // Corner plant if space before pier
+    if (zc + bw/2 + ns + 0.42 < Lm) {
+      add(0.08,0.38,0,0.35,Lm-0.38,Lm-0.08,'wood');
+      add(0.03,0.43,0.35,1.15,Lm-0.43,Lm-0.03,'plant');
+    }
+
+    if (VAN_POS === 'side' && DOOR === 'back' && meta.vz0 < tv1 + 0.04) {
+      vanOverlap = `التسريحة (${VAN_W.toFixed(2)} م) قريبة/داخلة على بانوه الشاشة — صغّر العرض عن ${Math.max(0.5, meta.vz1 - tv1 - 0.05).toFixed(2)} م`;
+    }
+    meta.passage = W - consoleDepth - bx1;
+    meta.viewDist = W - 0.05 - (hb + 0.35);
+    meta.hasConsole = W >= 3.0;
+  } else {
+    // ===== Layout B: bed along length (between columns if they fit), TV+wardrobe partition =====
+    const bw=1.6, bl=2.0, xc=W/2;
+    const fitsCols = effGap >= bw + 0.06;
+    const hbZ = fitsCols ? 0 : colD;
+    const hb = 0.05;
+    meta.fitsCols = fitsCols;
+
+    const hbx0 = fitsCols ? colW + 0.02 : 0.05, hbx1 = fitsCols ? W - colW - 0.02 : W - 0.05;
+    add(hbx0,hbx1,0,1.2,hbZ,hbZ+hb,'fabric',Object.assign({label:'خلفية سرير مبطنة', lp:[xc,1.3,hbZ+0.12]}, fitsCols?on('B'):{}));
+    if (STYLE==='warm'){
+      for(let x=hbx0+0.02; x<hbx1-0.03; x+=0.07) add(x,x+0.035,1.2,2.65,hbZ,hbZ+0.03,'slat', fitsCols?on('B'):{});
+      add(hbx0,hbx1,1.2,2.65,hbZ,hbZ+0.015,'panel', fitsCols?on('B'):{});
+    } else {
+      frame(add,hbx0+0.08,xc-0.05,1.4,2.5,hbZ,'z', fitsCols?on('B'):{});
+      frame(add,xc+0.05,hbx1-0.08,1.4,2.5,hbZ,'z', fitsCols?on('B'):{});
+    }
+    const zBed0 = hbZ + hb, zBed1 = zBed0 + bl;
+    meta.zBed0 = zBed0;
+    add(xc-bw/2-0.03,xc+bw/2+0.03,0.1,0.32,zBed0,zBed1, STYLE==='warm'?'wood':'fabric');
+    add(xc-bw/2+0.15,xc+bw/2-0.15,0,0.1,zBed0+0.1,zBed1-0.15,'tv');
+    add(xc-bw/2,xc+bw/2,0.32,0.56,zBed0+0.02,zBed1-0.02,'bedding',{label:'سرير ١٦٠×٢٠٠', lp:[xc,0.8,zBed0+1.05]});
+    add(xc-bw/2-0.04,xc+bw/2+0.04,0.56,0.6,zBed1-0.6,zBed1+0.01,'accent');
+    add(xc-bw/2+0.08,xc-0.04,0.56,0.76,zBed0+0.04,zBed0+0.34,'bedding2');
+    add(xc+0.04,xc+bw/2-0.08,0.56,0.76,zBed0+0.04,zBed0+0.34,'bedding2');
+    add(xc-0.3,xc+0.3,0.56,0.72,zBed0+0.32,zBed0+0.44,'accent');
+
+    const nsZ0 = fitsCols ? Math.max(zBed0, colD + 0.02) : zBed0;
+    for (const s of [-1,1]){
+      const xa = s<0 ? 0.02 : xc+bw/2+0.06, xb = s<0 ? xc-bw/2-0.06 : W-0.02;
+      if (xb-xa < 0.25) continue;
+      const xm=(xa+xb)/2;
+      add(xa,xb,0.18,0.55,nsZ0,nsZ0+0.38,'wood',s<0?{label:'كومودينو', lp:[xm,0.68,nsZ0+0.19]}:{});
+      add(xa+0.02,xb-0.02,0.36,0.375,nsZ0,nsZ0+0.38,'metal');
+      add(xm-0.06,xm+0.06,1.15,1.42,nsZ0+0.13,nsZ0+0.25,'metal');
+      add(xm-0.005,xm+0.005,1.42,H,nsZ0+0.185,nsZ0+0.195,'tv');
+    }
+
+    const pz0 = zBed1 + 0.70, PW = Math.min(W - 0.65, 2.0), tx = Math.min(xc, PW - 0.66);
+    meta.pz0 = pz0; meta.PW = PW; meta.tx = tx;
+    add(0,PW,0,2.6,pz0,pz0+0.03,'panel',{label:'بارتشن: شاشة + دولاب', lp:[PW/2,2.75,pz0]});
+    if (STYLE==='warm'){
+      for(let x=0.02; x<tx-0.66; x+=0.07) add(x,x+0.035,0,2.6,pz0-0.02,pz0,'slat');
+      for(let x=tx+0.66; x<PW-0.03; x+=0.07) add(x,x+0.035,0,2.6,pz0-0.02,pz0,'slat');
+    } else {
+      if (tx-0.7>0.2) frame(add,0.06,tx-0.7,0.3,2.3,pz0,'z-');
+      if (PW-(tx+0.7)>0.2) frame(add,tx+0.7,PW-0.06,0.3,2.3,pz0,'z-');
+    }
+    add(tx-0.62,tx+0.62,1.0,1.7,pz0-0.04,pz0,'tv',{label:'شاشة ٥٥', lp:[tx,1.85,pz0-0.1]});
+    add(tx-0.5,tx+0.5,0.45,0.48,pz0-0.15,pz0,'wood');
+    wardrobeZ(add,0,PW,pz0+0.03,0.6,2.6,2,'دولاب '+PW.toFixed(2)+' م (ورا الشاشة)',false);
+
+    // Extra side wardrobe between partition dressing zone and window pier if room length permits
+    const pz1 = pz0 + 0.66;
+    const sz0 = pz1 + 0.60, sz1 = Lm - 0.08;
+    meta.side = 0;
+    if (sz1 - sz0 >= 0.65) {
+      wardrobeX(add, sz0, sz1, 0.6, 2.6, 'دولاب إضافي ' + (sz1-sz0).toFixed(2) + ' م');
+      meta.side = sz1 - sz0;
+    }
+
+    add(Math.max(0.1,xc-1.0),Math.min(W-0.1,xc+1.0),0,0.012,zBed0+0.9,pz0-0.12,'rug',{layer:1});
+    meta.passage = W - PW;
+    meta.footGap = pz0 - zBed1;
+    meta.viewDist = pz0 - (zBed0 + 0.35);
+    meta.dressGap = Lm - pz1;
+  }
+
+  meta.vanOverlap = vanOverlap;
+  return { boxes, lines, ...meta };
+}
+
+// ---------- math ----------
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const len=a=>Math.hypot(a[0],a[1],a[2]), norm=a=>{const l=len(a)||1;return[a[0]/l,a[1]/l,a[2]/l]};
+const LD = norm([0.35,0.85,0.45]);
+const FACES = [
+  {n:[1,0,0], v:[[1,0,0],[1,1,0],[1,1,1],[1,0,1]]}, {n:[-1,0,0], v:[[0,0,0],[0,0,1],[0,1,1],[0,1,0]]},
+  {n:[0,1,0], v:[[0,1,0],[0,1,1],[1,1,1],[1,1,0]]}, {n:[0,-1,0], v:[[0,0,0],[1,0,0],[1,0,1],[0,0,1]]},
+  {n:[0,0,1], v:[[0,0,1],[1,0,1],[1,1,1],[0,1,1]]}, {n:[0,0,-1], v:[[0,0,0],[0,1,0],[1,1,0],[1,0,0]]}
+];
+const shadeK = n => n[1] < 0 ? 0.5 : 0.6 + 0.4*Math.max(0, dot(n, LD)) + (n[0]!==0 ? 0.04 : 0);
+const hexRgb = h => { const n=parseInt(h.slice(1),16); return [(n>>16)&255,(n>>8)&255,n&255]; };
+const rgba = (c,k,a=1) => `rgba(${Math.min(255,Math.round(c[0]*k))},${Math.min(255,Math.round(c[1]*k))},${Math.min(255,Math.round(c[2]*k))},${a})`;
+function clip(poly){
+  const out=[];
+  for(let i=0;i<poly.length;i++){
+    const a=poly[i], b=poly[(i+1)%poly.length], ai=a[2]>=NEAR, bi=b[2]>=NEAR;
+    if(ai) out.push(a);
+    if(ai!==bi){ const t=(NEAR-a[2])/(b[2]-a[2]); out.push([a[0]+t*(b[0]-a[0]), a[1]+t*(b[1]-a[1]), NEAR]); }
+  }
+  return out;
+}
+
+// ---------- camera ----------
+const st = { yaw:0.75, pitch:0.78, dist:9, t:[0,0,0], fov:1.15 };
+function viewParams(name){
+  const s=scene, m=W/2, lz=L/2, bcx=(s.bx0+W)/2;
+  const fromTo=(c,t,fov)=>{ const o=sub(c,t), d=len(o); return {yaw:Math.atan2(o[0],o[2]), pitch:Math.asin(o[1]/d), dist:d, t, fov}; };
+  switch(name){
+    case 'top':   return {yaw:0, pitch:1.535, dist:Math.max(8, L*1.55), t:[m,0,lz], fov:1.25};
+    case 'door':  return fromTo([W-0.3,1.6,(s.dz0+s.dz1)/2],[0.4,0.9, DOOR==='back' ? L-0.5 : 0.6],0.55);
+    case 'bed':   return LAYOUT==='A' ? fromTo([0.5,1.2,s.zc+0.1],[W,1.25,s.zc],0.6) : fromTo([W/2,1.25,(s.zBed0||0.05)+0.4],[s.tx,1.25,s.pz0],0.6);
+    case 'toWin': return fromTo([m,1.6,0.75],[bcx,1.1,L],0.58);
+    case 'toWard':return fromTo([bcx,1.6,L-0.25],[m,1.05,0.2],0.58);
+    default:      return {yaw:0.75, pitch:0.78, dist:Math.max(7,(W+L)*0.95+1), t:[m,0.8,lz], fov:1.15};
+  }
+}
+let anim=null;
+function goView(name, instant){
+  const to=viewParams(name);
+  if(instant){ Object.assign(st,to); st.t=[...to.t]; render(); return; }
+  const from={yaw:st.yaw,pitch:st.pitch,dist:st.dist,t:[...st.t],fov:st.fov};
+  let dy=to.yaw-from.yaw; while(dy>Math.PI) dy-=2*Math.PI; while(dy<-Math.PI) dy+=2*Math.PI;
+  const t0=performance.now(); cancelAnimationFrame(anim);
+  const step=now=>{
+    let k=Math.min(1,(now-t0)/650); k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    st.yaw=from.yaw+dy*k; st.pitch=from.pitch+(to.pitch-from.pitch)*k; st.dist=from.dist+(to.dist-from.dist)*k;
+    st.fov=from.fov+(to.fov-from.fov)*k; st.t=from.t.map((v,i)=>v+(to.t[i]-v)*k);
+    render(); if(k<1) anim=requestAnimationFrame(step);
+  };
+  anim=requestAnimationFrame(step);
+}
+
+// ---------- render ----------
+function render(){
+  const dpr=window.devicePixelRatio||1, w=cv.clientWidth, h=cv.clientHeight;
+  if(cv.width!==Math.round(w*dpr) || cv.height!==Math.round(h*dpr)){ cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr); }
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const light=document.documentElement.classList.contains('light');
+  const g=ctx.createLinearGradient(0,0,0,h);
+  if(light){ g.addColorStop(0,'#eef1f5'); g.addColorStop(1,'#dce2e9'); } else { g.addColorStop(0,'#1c1f25'); g.addColorStop(1,'#2b3038'); }
+  ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+
+  const cp=Math.cos(st.pitch);
+  const C=[st.t[0]+st.dist*cp*Math.sin(st.yaw), st.t[1]+st.dist*Math.sin(st.pitch), st.t[2]+st.dist*cp*Math.cos(st.yaw)];
+  const Fw=norm(sub(st.t,C)), R=norm(cross(Fw,[0,1,0])), U=cross(R,Fw);
+  const fp=h*st.fov, cx=w/2, cy=h/2;
+  const toC=p=>{const d=sub(p,C); return [dot(d,R),dot(d,U),dot(d,Fw)];};
+  const P=c=>[cx+c[0]*fp/c[2], cy-c[1]*fp/c[2]];
+  const pal=STYLES[STYLE];
+
+  const faces=[];
+  for(const b of scene.boxes){
+    b.vis = !(b.n && dot(sub(C,b.p),b.n) < 0);
+    if(!b.vis) continue;
+    const col=hexRgb(pal[b.role]||'#ff00ff');
+    for(const f of FACES){
+      const pts=f.v.map(s=>[s[0]?b.b[0]:b.a[0], s[1]?b.b[1]:b.a[1], s[2]?b.b[2]:b.a[2]]);
+      const c=[(pts[0][0]+pts[2][0])/2,(pts[0][1]+pts[2][1])/2,(pts[0][2]+pts[2][2])/2];
+      if(dot(f.n,sub(C,c))<=1e-6) continue;
+      const cl=clip(pts.map(toC)); if(cl.length<3) continue;
+      faces.push({s:cl.map(P), d:len(sub(C,c)), l:b.layer, col, k:shadeK(f.n), a:b.alpha||1});
+    }
+  }
+  faces.sort((x,y)=>x.l-y.l || y.d-x.d);
+
+  const drawLines=()=>{
+    ctx.strokeStyle=rgba(hexRgb(pal.floor),0.72,0.65); ctx.lineWidth=1; ctx.beginPath();
+    for(const [a,b] of scene.lines){
+      let A=toC(a), B=toC(b);
+      if(A[2]<NEAR && B[2]<NEAR) continue;
+      if(A[2]<NEAR){ const t=(NEAR-A[2])/(B[2]-A[2]); A=A.map((v,i)=>v+t*(B[i]-v)); }
+      else if(B[2]<NEAR){ const t=(NEAR-B[2])/(A[2]-B[2]); B=B.map((v,i)=>v+t*(A[i]-v)); }
+      const pa=P(A), pb=P(B); ctx.moveTo(pa[0],pa[1]); ctx.lineTo(pb[0],pb[1]);
+    }
+    ctx.stroke();
+  };
+  let linesDone=false;
+  ctx.lineJoin='round';
+  for(const f of faces){
+    if(!linesDone && f.l>0){ drawLines(); linesDone=true; }
+    ctx.beginPath(); ctx.moveTo(f.s[0][0],f.s[0][1]);
+    for(let i=1;i<f.s.length;i++) ctx.lineTo(f.s[i][0],f.s[i][1]);
+    ctx.closePath();
+    ctx.fillStyle=rgba(f.col,f.k,f.a); ctx.fill();
+    if(f.a===1){ ctx.strokeStyle=rgba(f.col,f.k*0.82); ctx.lineWidth=0.7; ctx.stroke(); }
+  }
+  if(!linesDone) drawLines();
+
+  if(showLabels){
+    ctx.font='600 12px system-ui, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    for(const b of scene.boxes){
+      if(!b.label || !b.vis) continue;
+      const p=b.lp||[(b.a[0]+b.b[0])/2, b.b[1]+0.1, (b.a[2]+b.b[2])/2];
+      const c=toC(p); if(c[2]<0.3) continue;
+      const s=P(c); if(s[0]<0||s[0]>w||s[1]<0||s[1]>h) continue;
+      const tw=ctx.measureText(b.label).width+14;
+      ctx.fillStyle='rgba(20,22,26,0.78)';
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(s[0]-tw/2,s[1]-11,tw,22,11) : ctx.rect(s[0]-tw/2,s[1]-11,tw,22); ctx.fill();
+      ctx.fillStyle='#fff'; ctx.fillText(b.label,s[0],s[1]+1);
+    }
+  }
+}
+
+// ---------- UI ----------
+let currentView='iso';
+const cm = v => Math.round(v*100)+' سم';
+
+function refreshUI(){
+  const s = scene;
+  $('styleTag').textContent=`توزيع ${LAYOUT==='A'?'أ':'ب'} • ${STYLES[STYLE].name} • ${W.toFixed(2)}×${L.toFixed(2)} م`;
+  const pal=STYLES[STYLE];
+  $('swatches').innerHTML=['floor','wall','col','wood','fabric','panel','metal'].map(k=>`<span class="w-7 h-7 rounded-md border border-[var(--border)]" style="background:${pal[k]}"></span>`).join('');
+
+  // Auto-calculated columns summary
+  const over = COL_GAP > W;
+  $('colCalc').innerHTML = over
+    ? `<span class="text-amber-500 font-semibold">⚠️ المسافة بين العمودين أكبر من عرض الحيطة (${W.toFixed(2)} م)</span>`
+    : `<div>🏛️ <b>حسبة الأعمدة تلقائياً:</b></div>
+       <div class="text-[var(--muted-foreground)]">عرض كل عمود: <b class="text-[var(--foreground)]">${cm(s.colW)}</b> (يمين ${cm(s.colW)} + شمال ${cm(s.colW)})</div>
+       <div class="text-[var(--muted-foreground)]">إجمالي العمودين: <b class="text-[var(--foreground)]">${cm(s.totalCols)}</b> • الصافي للدولاب: <b class="text-[var(--foreground)]">${s.effGap.toFixed(2)} م</b></div>`;
+
+  let f = [
+    `• الأوضة: ${W.toFixed(2)} × ${L.toFixed(2)} م (منها ركن الشباك بعمق ${BD.toFixed(2)} م وعرض ${s.BW.toFixed(2)} م)`,
+    `• العمودين: ${cm(s.colW)} شمال + ${cm(s.colW)} يمين = ${cm(s.totalCols)} • المسافة بينهم <b>${s.effGap.toFixed(2)} م</b>`,
+    `• التسريحة: عرض <b>${VAN_W.toFixed(2)} م</b> (${VAN_POS==='side' ? 'على جنب ركن الشباك + ركن قراءة' : 'تحت الشباك'})`
+  ];
+  if (s.vanOverlap) f.push(`• ⚠️ <b>${s.vanOverlap}</b>`);
+
+  if (LAYOUT==='A'){
+    f.push(
+      `• الدولاب: سحاب ${s.effGap.toFixed(2)} م × ٦٠ سم بين العمودين`,
+      `• السرير: ١٦٠×١٩٥ على الحيطة الطويلة`,
+      `• الممر بين رجل السرير وحيطة الشاشة ≈ <b>${cm(s.passage)}</b> ${s.passage<0.6?'⚠️ ضيق (الطبيعي ٦٠–٧٠ سم)':'✅'}`,
+      s.hasConsole ? `• كونسول معلّق تحت الشاشة ✅` : `• مفيش كونسول على الأرض عشان نوسّع الممر — رف رفيع فوق الشاشة`,
+      `• مسافة المشاهدة ≈ ${s.viewDist.toFixed(2)} م → شاشة ٥٠–٥٥ بوصة`
+    );
+  } else {
+    f.push(
+      s.fitsCols
+        ? `• السرير ١٦٠×٢٠٠ داخل بين العمودين ✅ (المسافة ${s.effGap.toFixed(2)} م)`
+        : `• ⚠️ المسافة بين العمودين (${s.effGap.toFixed(2)} م) أقل من ١.٦٦ م — السرير طلع قدّام العمودين`,
+      `• بارتشن عند رجل السرير: شاشة + دولاب ${s.PW.toFixed(2)} م` + (s.side>0 ? ` + دولاب إضافي ${s.side.toFixed(2)} م` : ''),
+      `• المسافة بين رجل السرير والشاشة ≈ ${cm(s.footGap)} ✅ • الممر جنب البارتشن ≈ ${cm(s.passage)} ${s.passage<0.6?'⚠️':'✅'}`,
+      `• مساحة اللبس قدّام الدولاب ≈ ${cm(s.dressGap)} ${s.dressGap<0.75?'⚠️':'✅'}`,
+      DOOR==='back'
+        ? `• ⚠️ <b>التوزيع ده أنسب لو الباب ناحية الشباك</b> — ناحية الدولاب ممكن يخبط في السرير`
+        : `• الباب ناحية الشباك ✅ بيفتح على منطقة اللبس`
+    );
+  }
+  $('facts').innerHTML=f.map(t=>`<li>${t}</li>`).join('');
+}
+
+function rebuild(){ scene=build(); refreshUI(); }
+
+function readInputs(formatInputs){
+  const wVal = parseFloat($('inW').value);
+  const lVal = parseFloat($('inL').value);
+  const gVal = parseFloat($('inColGap').value);
+  const vVal = parseFloat($('inVanW').value);
+  if (!isNaN(wVal) && wVal >= 2.2 && wVal <= 5) W = wVal;
+  if (!isNaN(lVal) && lVal >= 4.5 && lVal <= 8) L = lVal;
+  if (!isNaN(gVal) && gVal >= 0.6 && gVal <= 5) COL_GAP = gVal;
+  if (!isNaN(vVal) && vVal >= 0.5 && vVal <= 1.8) VAN_W = vVal;
+  if (formatInputs) {
+    W = Math.min(5, Math.max(2.2, isNaN(wVal)?2.6:wVal));
+    L = Math.min(8, Math.max(4.5, isNaN(lVal)?5.8:lVal));
+    COL_GAP = Math.min(W, Math.max(0.6, isNaN(gVal)?2.0:gVal));
+    VAN_W = Math.min(1.8, Math.max(0.5, isNaN(vVal)?0.9:vVal));
+    $('inW').value = W.toFixed(2);
+    $('inL').value = L.toFixed(2);
+    $('inColGap').value = COL_GAP.toFixed(2);
+    $('inVanW').value = VAN_W.toFixed(2);
+  }
+  rebuild();
+  if (formatInputs) goView(currentView, true); else render();
+}
+
+function group(attr, cb){
+  document.querySelectorAll(`[data-${attr}]`).forEach(b=>b.onclick=()=>{
+    document.querySelectorAll(`[data-${attr}]`).forEach(x=>x.classList.toggle('on',x===b)); cb(b.dataset[attr]);
+  });
+}
+group('style', v=>{ STYLE=v; rebuild(); render(); });
+group('layout', v=>{ LAYOUT=v; rebuild(); goView(currentView); });
+group('door', v=>{ DOOR=v; rebuild(); goView(currentView); });
+group('vanpos', v=>{ VAN_POS=v; rebuild(); render(); });
+group('view', v=>{ currentView=v; goView(v); });
+$('lbl').onchange=e=>{ showLabels=e.target.checked; render(); };
+$('apply').onclick=()=>readInputs(true);
+['inW','inL','inColGap','inVanW'].forEach(id=>$(id).addEventListener('input', ()=>readInputs(false)));
+
+let drag=null;
+cv.addEventListener('pointerdown',e=>{ drag={x:e.clientX,y:e.clientY}; cv.setPointerCapture(e.pointerId); cancelAnimationFrame(anim); });
+cv.addEventListener('pointermove',e=>{
+  if(!drag) return;
+  st.yaw-=(e.clientX-drag.x)*0.008;
+  st.pitch=Math.min(1.535,Math.max(0.02,st.pitch+(e.clientY-drag.y)*0.006));
+  drag={x:e.clientX,y:e.clientY}; render();
+});
+cv.addEventListener('pointerup',()=>drag=null);
+cv.addEventListener('pointercancel',()=>drag=null);
+cv.addEventListener('wheel',e=>{ e.preventDefault(); st.dist=Math.min(20,Math.max(0.4,st.dist*(1+e.deltaY*0.001))); render(); },{passive:false});
+cv.addEventListener('dblclick',()=>goView(currentView));
+new ResizeObserver(()=>render()).observe(cv);
+new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+
+rebuild(); goView('iso',true);
+
+// ---------- Standalone mobile pinch-to-zoom, zoom buttons & theme toggle ----------
+(function(){
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+    document.documentElement.classList.add('light');
+  }
+  const tBtn = $('themeBtn');
+  if (tBtn) {
+    const syncT = () => { tBtn.textContent = document.documentElement.classList.contains('light') ? '🌙 الوضع الليلي' : '☀️ الوضع النهاري'; };
+    syncT();
+    tBtn.onclick = () => { document.documentElement.classList.toggle('light'); syncT(); render(); };
+  }
+  const zi = $('zIn'), zo = $('zOut'), zr = $('zRst');
+  if (zi) zi.onclick = () => { st.dist = Math.max(0.5, st.dist * 0.82); render(); };
+  if (zo) zo.onclick = () => { st.dist = Math.min(22, st.dist * 1.22); render(); };
+  if (zr) zr.onclick = () => goView(currentView);
+
+  // Two-finger pinch zoom for touch phones
+  const pts = new Map();
+  let lastPinch = null;
+  cv.addEventListener('pointerdown', e => { pts.set(e.pointerId, {x:e.clientX, y:e.clientY}); if (pts.size === 2) { drag = null; const a = [...pts.values()]; lastPinch = Math.hypot(a[0].x-a[1].x, a[0].y-a[1].y); } });
+  cv.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    if (pts.size === 2) {
+      drag = null;
+      const a = [...pts.values()], d = Math.hypot(a[0].x-a[1].x, a[0].y-a[1].y);
+      if (lastPinch && d > 10) { st.dist = Math.min(22, Math.max(0.5, st.dist * (lastPinch / d))); render(); }
+      lastPinch = d;
+    }
+  });
+  const endP = e => { pts.delete(e.pointerId); if (pts.size < 2) lastPinch = null; };
+  cv.addEventListener('pointerup', endP);
+  cv.addEventListener('pointercancel', endP);
+  render();
+})();
+
+</script>
+</body>
+</html>
+
